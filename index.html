@@ -513,31 +513,49 @@ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entr
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
 document.getElementById('calendarBtn').addEventListener('click',()=>{const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Preet and Dhwani//Wedding//EN\r\nBEGIN:VEVENT\r\nDTSTART:20270216T123000Z\r\nDTEND:20270216T160000Z\r\nSUMMARY:Wedding of Dr Preet and Dr Dhwani\r\nLOCATION:CB Farm, Adajan, Surat, Gujarat, India\r\nEND:VEVENT\r\nEND:VCALENDAR';const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Preet-and-Dhwani-Wedding.ics';a.click();URL.revokeObjectURL(url)});
-/* Original bright, soft instrumental ambience. Autoplay is attempted; mobile browsers may require the guest's first tap. */
-let audioCtx=null,master=null,oscillators=[],musicOn=false,sequenceTimer=null,step=0;
+/* Original joyful cinematic wedding score: warm strings-like pads, sparkling bells and a gentle rising pulse. */
+let audioCtx=null,master=null,voices=[],musicOn=false,sequenceTimer=null,bar=0;
 function startMusic(){
  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
  audioCtx=audioCtx||new Ctx();
  const begin=()=>{
   if(musicOn)return;
-  master=audioCtx.createGain();master.gain.setValueAtTime(.0001,audioCtx.currentTime);master.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+2.2);master.connect(audioCtx.destination);
-  const pad=audioCtx.createGain();pad.gain.value=.22;pad.connect(master);
-  [261.63,329.63,392,523.25].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===0?'triangle':'sine';o.frequency.value=freq;o.detune.value=(i%2?4:-4);g.gain.value=[.12,.075,.06,.035][i];o.connect(g);g.connect(pad);o.start();oscillators.push(o)});
-  const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,783.99,659.25,587.33,523.25];
-  const playNote=()=>{if(!musicOn)return;const now=audioCtx.currentTime,f=melody[step++%melody.length],o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.22,now+.035);g.gain.exponentialRampToValueAtTime(.0001,now+.72);o.connect(g);g.connect(master);o.start(now);o.stop(now+.75)};
-  musicOn=true;playNote();sequenceTimer=setInterval(playNote,620);
+  const now=audioCtx.currentTime;
+  master=audioCtx.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.16,now+2.8);master.connect(audioCtx.destination);
+  const pad=audioCtx.createGain();pad.gain.value=.24;pad.connect(master);
+  const progression=[[261.63,329.63,392,523.25],[196,246.94,293.66,392],[220,261.63,329.63,440],[174.61,220,261.63,349.23]];
+  progression[0].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();o.type='triangle';o.frequency.value=freq/2;filter.type='lowpass';filter.frequency.value=1050;g.gain.value=[.18,.12,.095,.06][i];o.connect(filter);filter.connect(g);g.connect(pad);o.start();voices.push(o)});
+  const sparkle=[659.25,783.99,880,783.99,659.25,587.33,659.25,783.99,1046.5,987.77,880,783.99,659.25,783.99,880,1046.5];
+  const chords=[[523.25,659.25,783.99],[493.88,587.33,783.99],[523.25,659.25,880],[523.25,698.46,880]];
+  function note(freq,when,duration,volume,type){
+   const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+   o.type=type||'sine';o.frequency.setValueAtTime(freq,when);
+   filter.type='lowpass';filter.frequency.value=type==='triangle'?1500:2600;
+   g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(volume,when+.045);g.gain.exponentialRampToValueAtTime(.0001,when+duration);
+   o.connect(filter);filter.connect(g);g.connect(master);o.start(when);o.stop(when+duration+.04);
+  }
+  function playBar(){
+   if(!musicOn)return;
+   const t=audioCtx.currentTime, chord=chords[bar%chords.length];
+   chord.forEach((n,i)=>note(n,t,2.05,.027,'sine'));
+   const base=[130.81,98,110,87.31][bar%4];note(base,t,1.9,.055,'triangle');
+   for(let i=0;i<4;i++)note(sparkle[(bar*4+i)%sparkle.length],t+i*.34,.62,.095,'sine');
+   note(sparkle[(bar*4+3)%sparkle.length]*2,t+1.48,.9,.035,'sine');
+   bar++;
+  }
+  musicOn=true;playBar();sequenceTimer=setInterval(playBar,2200);
   const b=document.getElementById('musicToggle');b.textContent='Ⅱ Pause music';b.setAttribute('aria-pressed','true');
  };
  if(audioCtx.state==='suspended')audioCtx.resume().then(begin).catch(()=>{});else begin();
 }
 function stopMusic(){
- if(master&&audioCtx){master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.35)}
+ if(master&&audioCtx){master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.4)}
  clearInterval(sequenceTimer);sequenceTimer=null;
- setTimeout(()=>{oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];if(master){try{master.disconnect()}catch(e){}master=null}},1500);
+ setTimeout(()=>{voices.forEach(o=>{try{o.stop()}catch(e){}});voices=[];if(master){try{master.disconnect()}catch(e){}master=null}},1800);
  musicOn=false;const b=document.getElementById('musicToggle');b.textContent='♫ Play music';b.setAttribute('aria-pressed','false');
 }
 document.getElementById('musicToggle').addEventListener('click',()=>{if(musicOn)stopMusic();else startMusic()});
-/* Try immediately, then guarantee music starts with the invitation-opening tap if autoplay is blocked. */
+/* Attempt autoplay; iOS/Safari may wait for the invitation-opening tap. */
 startMusic();
 document.getElementById('openInvite').addEventListener('click',()=>{if(!musicOn)startMusic()},{once:true});
 </script>
