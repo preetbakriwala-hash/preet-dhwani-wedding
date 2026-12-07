@@ -333,16 +333,41 @@ footer{background:linear-gradient(180deg,transparent,rgba(220,215,193,.025))}
 @media(max-width:520px){.envelope-inner:before,.envelope-inner:after{display:none}.envelope-inner .seal{width:170px;height:126px}}
 @media(prefers-reduced-motion:reduce){.envelope-inner,.envelope-screen.closed:before,.envelope-screen.closed:after,.envelope-inner .eyebrow,.envelope-inner .seal,.envelope-inner h2,.envelope-inner p,.envelope-inner .open-btn,.envelope-inner:before,.envelope-inner:after{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.envelope-screen.opened .envelope-inner{transform:none;filter:none;opacity:1}}
 
+
+/* Kinetic typography: words travel in, then settle into a refined invitation */
+.envelope-inner{overflow:visible}
+.envelope-inner .fly-label{display:flex;justify-content:center;gap:.55em;overflow:hidden}
+.envelope-inner .fly-label span,.envelope-inner .fly-title span,.envelope-inner .fly-subtitle span,.envelope-inner .fly-subtitle i{display:inline-block;will-change:transform,opacity,filter}
+.envelope-inner .fly-label span{opacity:0;animation:wordFlyDown .9s cubic-bezier(.16,1,.3,1) both}
+.envelope-inner .fly-label span:nth-child(1){animation-delay:.12s}.envelope-inner .fly-label span:nth-child(2){animation-delay:.2s}.envelope-inner .fly-label span:nth-child(3){animation-delay:.28s}.envelope-inner .fly-label span:nth-child(4){animation-delay:.36s}.envelope-inner .fly-label span:nth-child(5){animation-delay:.44s}
+.envelope-inner .fly-title{display:flex;justify-content:center;gap:.22em;white-space:nowrap;overflow:visible}
+.envelope-inner .fly-title span:first-child{opacity:0;animation:wordFlyLeft 1.15s .55s cubic-bezier(.16,1,.3,1) both}
+.envelope-inner .fly-title span:last-child{opacity:0;animation:wordFlyRight 1.25s .72s cubic-bezier(.16,1,.3,1) both}
+.envelope-inner .fly-subtitle{line-height:2.3}
+.envelope-inner .fly-subtitle span,.envelope-inner .fly-subtitle i{opacity:0}
+.envelope-inner .fly-subtitle span:first-child{animation:wordFlyUp .9s 1.15s cubic-bezier(.16,1,.3,1) both}
+.envelope-inner .fly-subtitle span:nth-of-type(2){animation:wordFlyLeft .95s 1.38s cubic-bezier(.16,1,.3,1) both}
+.envelope-inner .fly-subtitle i{font-style:normal;color:var(--gold);animation:wordFlyUp .7s 1.55s cubic-bezier(.16,1,.3,1) both}
+.envelope-inner .fly-subtitle span:last-child{animation:wordFlyRight .95s 1.68s cubic-bezier(.16,1,.3,1) both}
+.envelope-inner .seal{animation:sealImpact 1.2s .25s cubic-bezier(.16,1,.3,1) both,sealPulse 4s 2s ease-in-out infinite}
+.envelope-inner .open-btn{opacity:0;animation:buttonImpact .85s 2.05s cubic-bezier(.16,1,.3,1) both}
+@keyframes wordFlyLeft{0%{opacity:0;transform:translate3d(-115px,18px,0) rotate(-9deg) scale(.82);filter:blur(12px)}68%{opacity:1;filter:blur(0)}82%{transform:translate3d(7px,-2px,0) rotate(1deg) scale(1.025)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1);filter:blur(0)}}
+@keyframes wordFlyRight{0%{opacity:0;transform:translate3d(115px,-18px,0) rotate(9deg) scale(.82);filter:blur(12px)}68%{opacity:1;filter:blur(0)}82%{transform:translate3d(-7px,2px,0) rotate(-1deg) scale(1.025)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1);filter:blur(0)}}
+@keyframes wordFlyUp{0%{opacity:0;transform:translate3d(0,55px,0) scale(.9);filter:blur(9px)}75%{opacity:1;transform:translate3d(0,-3px,0);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes wordFlyDown{0%{opacity:0;transform:translate3d(0,-35px,0) rotateX(70deg);filter:blur(8px)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
+@media(max-width:520px){.envelope-inner .fly-title{font-size:clamp(32px,9vw,42px);gap:.15em}.envelope-inner .fly-subtitle{font-size:8px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.envelope-inner .fly-label span,.envelope-inner .fly-title span,.envelope-inner .fly-subtitle span,.envelope-inner .fly-subtitle i{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+
 </style>
 </head>
 <body class="lock">
 <div class="grain"></div>
 <div class="envelope-screen closed" id="envelope">
  <div class="envelope-inner">
-  <div class="eyebrow">A little note for you</div>
+  <div class="eyebrow fly-label"><span>A</span><span>little</span><span>note</span><span>for</span><span>you</span></div>
   <div class="seal" aria-hidden="true"></div>
-  <h2>You're invited</h2>
-  <p>TO CELEBRATE THE WEDDING OF<br>DR PREET BAKRIWALA &amp; DR DHWANI TAILOR</p>
+  <h2 class="fly-title"><span>You're</span> <span>invited</span></h2>
+  <p class="fly-subtitle"><span>TO CELEBRATE THE WEDDING OF</span><br><span>DR PREET BAKRIWALA</span> <i>&amp;</i> <span>DR DHWANI TAILOR</span></p>
   <button class="btn open-btn" id="openInvite">Open invitation&nbsp; ↗</button>
  </div>
 </div>
