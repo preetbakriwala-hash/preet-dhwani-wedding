@@ -513,11 +513,33 @@ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entr
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 
 document.getElementById('calendarBtn').addEventListener('click',()=>{const ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Preet and Dhwani//Wedding//EN\r\nBEGIN:VEVENT\r\nDTSTART:20270216T123000Z\r\nDTEND:20270216T160000Z\r\nSUMMARY:Wedding of Dr Preet and Dr Dhwani\r\nLOCATION:CB Farm, Adajan, Surat, Gujarat, India\r\nEND:VEVENT\r\nEND:VCALENDAR';const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Preet-and-Dhwani-Wedding.ics';a.click();URL.revokeObjectURL(url)});
-/* Original, gentle synthesized ambient tones; starts only after the guest presses Play. */
-let audioCtx=null,master=null,oscillators=[],musicOn=false,timer=null;
-function startMusic(){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;audioCtx=audioCtx||new Ctx();audioCtx.resume();master=audioCtx.createGain();master.gain.value=.0001;master.connect(audioCtx.destination);master.gain.setTargetAtTime(.045,audioCtx.currentTime,.8);const notes=[261.63,329.63,392.00,493.88];notes.forEach((freq,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq/2;gain.gain.value=.18/(i+1);osc.connect(gain);gain.connect(master);osc.start();oscillators.push(osc)});musicOn=true;document.getElementById('musicToggle').textContent='Ⅱ Pause music';document.getElementById('musicToggle').setAttribute('aria-pressed','true')}
-function stopMusic(){if(master&&audioCtx){master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.25);setTimeout(()=>{oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[]},1100)}musicOn=false;document.getElementById('musicToggle').textContent='♫ Play music';document.getElementById('musicToggle').setAttribute('aria-pressed','false')}
+/* Original bright, soft instrumental ambience. Autoplay is attempted; mobile browsers may require the guest's first tap. */
+let audioCtx=null,master=null,oscillators=[],musicOn=false,sequenceTimer=null,step=0;
+function startMusic(){
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ audioCtx=audioCtx||new Ctx();
+ const begin=()=>{
+  if(musicOn)return;
+  master=audioCtx.createGain();master.gain.setValueAtTime(.0001,audioCtx.currentTime);master.gain.exponentialRampToValueAtTime(.12,audioCtx.currentTime+2.2);master.connect(audioCtx.destination);
+  const pad=audioCtx.createGain();pad.gain.value=.22;pad.connect(master);
+  [261.63,329.63,392,523.25].forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===0?'triangle':'sine';o.frequency.value=freq;o.detune.value=(i%2?4:-4);g.gain.value=[.12,.075,.06,.035][i];o.connect(g);g.connect(pad);o.start();oscillators.push(o)});
+  const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,783.99,659.25,587.33,523.25];
+  const playNote=()=>{if(!musicOn)return;const now=audioCtx.currentTime,f=melody[step++%melody.length],o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.22,now+.035);g.gain.exponentialRampToValueAtTime(.0001,now+.72);o.connect(g);g.connect(master);o.start(now);o.stop(now+.75)};
+  musicOn=true;playNote();sequenceTimer=setInterval(playNote,620);
+  const b=document.getElementById('musicToggle');b.textContent='Ⅱ Pause music';b.setAttribute('aria-pressed','true');
+ };
+ if(audioCtx.state==='suspended')audioCtx.resume().then(begin).catch(()=>{});else begin();
+}
+function stopMusic(){
+ if(master&&audioCtx){master.gain.cancelScheduledValues(audioCtx.currentTime);master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.35)}
+ clearInterval(sequenceTimer);sequenceTimer=null;
+ setTimeout(()=>{oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];if(master){try{master.disconnect()}catch(e){}master=null}},1500);
+ musicOn=false;const b=document.getElementById('musicToggle');b.textContent='♫ Play music';b.setAttribute('aria-pressed','false');
+}
 document.getElementById('musicToggle').addEventListener('click',()=>{if(musicOn)stopMusic();else startMusic()});
+/* Try immediately, then guarantee music starts with the invitation-opening tap if autoplay is blocked. */
+startMusic();
+document.getElementById('openInvite').addEventListener('click',()=>{if(!musicOn)startMusic()},{once:true});
 </script>
 <script>
 /* Safety cleanup: remove any legacy RSVP markup if an older fragment is served. */
