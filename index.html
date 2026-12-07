@@ -519,4 +519,21 @@ function startMusic(){const Ctx=window.AudioContext||window.webkitAudioContext;i
 function stopMusic(){if(master&&audioCtx){master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.25);setTimeout(()=>{oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[]},1100)}musicOn=false;document.getElementById('musicToggle').textContent='♫ Play music';document.getElementById('musicToggle').setAttribute('aria-pressed','false')}
 document.getElementById('musicToggle').addEventListener('click',()=>{if(musicOn)stopMusic();else startMusic()});
 </script>
+<script>
+/* Safety cleanup: remove any legacy RSVP markup if an older fragment is served. */
+(function removeLegacyRSVP(){
+  const clean = () => {
+    document.querySelectorAll('h1,h2,h3,h4').forEach(heading => {
+      if (/^\\s*kindly\\s+rsvp\\s*$/i.test(heading.textContent || '')) {
+        let section = heading;
+        while (section && !/^(SECTION|MAIN)$/.test(section.tagName)) section = section.parentElement;
+        if (section) section.remove();
+      }
+    });
+    document.querySelectorAll('[id*="rsvp" i],[class*="rsvp" i],form').forEach(el => el.remove());
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', clean, {once:true});
+  else clean();
+})();
+</script>
 </body></html>
