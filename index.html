@@ -438,6 +438,12 @@ footer{background:linear-gradient(180deg,transparent,rgba(220,215,193,.025))}
 .envelope-screen.closed:before{border:0!important;box-shadow:none!important}
 .envelope-inner{border-color:transparent!important}
 
+
+/* Intro must remain completely borderless */
+.envelope-screen.closed:before{content:none!important;display:none!important;border:0!important;box-shadow:none!important}
+.envelope-inner{border:0!important;outline:0!important}
+.envelope-inner:before,.envelope-inner:after{display:none!important;content:none!important}
+
 </style>
 </head>
 <body class="lock">
