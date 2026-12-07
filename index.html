@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4eee5">
+<meta name="description" content="Wedding invitation of Dr Preet Bakriwala and Dr Dhwani Tailor, 16 February 2027, Surat.">
+<title>Preet & Dhwani | Wedding Invitation</title>
+<style>
+:root{--paper:#f4eee5;--cream:#fbf8f2;--ink:#40372f;--muted:#807466;--gold:#a8875c;--line:#d9c9b4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}main{max-width:760px;margin:auto;padding:24px}.frame{min-height:calc(100vh - 48px);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;background:linear-gradient(145deg,#fbf8f2,#f1e8dc);overflow:hidden}.frame:before,.frame:after{content:"✦";position:absolute;color:#b99b72;opacity:.45;font-size:24px}.frame:before{top:28px;left:30px}.frame:after{bottom:28px;right:30px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--muted)}h1{font-size:clamp(42px,9vw,76px);font-weight:400;line-height:1.04;margin:28px 0 10px}.amp{color:var(--gold);font-style:italic;font-size:.65em}.rule{width:72px;height:1px;background:var(--gold);margin:26px auto}.date{font-size:18px;letter-spacing:.12em}.sub{font:13px/1.8 Arial,sans-serif;color:var(--muted);letter-spacing:.04em}.section{background:var(--cream);border:1px solid var(--line);margin-top:18px;padding:36px 24px;text-align:center}.section h2{font-weight:400;font-size:30px;margin:10px 0 18px}.count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}.unit{min-width:72px;padding:12px 8px;border:1px solid var(--line)}.unit strong{display:block;font-size:28px;font-weight:400}.unit span{font:10px Arial,sans-serif;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.btn{display:inline-block;background:var(--ink);color:white;text-decoration:none;padding:13px 20px;margin:8px 5px;font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:0;cursor:pointer}.btn.light{background:transparent;color:var(--ink);border:1px solid var(--line)}input,select{width:100%;max-width:360px;padding:12px;margin:6px;border:1px solid var(--line);background:#fffdf9;font:14px Arial,sans-serif;color:var(--ink)}footer{text-align:center;padding:28px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.1em}
+@media(max-width:480px){main{padding:12px}.frame{min-height:88vh;padding:36px 16px}.section{padding:30px 16px}}
+@media(prefers-reduced-motion:no-preference){.frame{animation:fade 1.2s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body><main>
+<section class="frame">
+<div><div class="eyebrow">Together with our families</div><div class="rule"></div><div class="eyebrow">Request the pleasure of your company</div>
+<h1>Dr Preet<br><span class="amp">&</span><br>Dr Dhwani</h1>
+<div class="sub">BAKRIWALA &nbsp; · &nbsp; TAILOR</div><div class="rule"></div>
+<div class="eyebrow">At the celebration of our wedding</div><p class="date">16 · 02 · 2027</p><p class="sub">EVENING · SURAT, GUJARAT</p>
+<a class="btn" href="#details">View Invitation</a></div></section>
+<section class="section"><div class="eyebrow">Save the date</div><h2>Counting down to forever</h2><div class="count" id="countdown"><div class="unit"><strong>—</strong><span>Days</span></div></div><p class="sub">16 February 2027 · 6:00 PM (IST)</p></section>
+<section class="section" id="details"><div class="eyebrow">The celebration</div><h2>CB Farm</h2><p class="sub">50, Subhash Chandra Bose Marg,<br>near Vijyalaxmi Residency, Soham Park,<br>Adajan Gam, L.P. Savani, Surat,<br>Gujarat 394510, India</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=CB+Farm%2C+50+Subhash+Chandra+Bose+Marg%2C+Adajan%2C+Surat%2C+Gujarat+394510">Get Directions</a>
+<button class="btn light" onclick="addCalendar()">Add to Calendar</button></section>
+<section class="section"><div class="eyebrow">Kindly respond</div><h2>RSVP</h2><p class="sub">We would be delighted to celebrate with you.</p>
+<form id="rsvp"><input id="guest" placeholder="Your name" required><select id="attendance"><option value="Joyfully accepts">Joyfully accepts</option><option value="Regretfully declines">Regretfully declines</option></select><input id="guests" type="number" min="1" max="20" value="2" aria-label="Number of guests"><button class="btn" type="submit">Send RSVP on WhatsApp</button></form></section>
+<footer>WITH LOVE · PREET & DHWANI · 2027</footer>
+</main>
+<script>
+const target=new Date('2027-02-16T18:00:00+05:30').getTime();
+function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];let labels=['Days','Hours','Minutes','Seconds'];document.getElementById('countdown').innerHTML=vals.map((v,i)=>'<div class="unit"><strong>'+v+'</strong><span>'+labels[i]+'</span></div>').join('')}
+tick();setInterval(tick,1000);
+document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();let msg='Wedding RSVP%0AName: '+encodeURIComponent(document.getElementById('guest').value)+'%0AResponse: '+encodeURIComponent(document.getElementById('attendance').value)+'%0ANumber of guests: '+document.getElementById('guests').value;window.open('https://wa.me/?text='+msg,'_blank')});
+function addCalendar(){let start='20270216T123000Z',end='20270216T150000Z';let ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:'+start+'\r\nDTEND:'+end+'\r\nSUMMARY:Wedding of Dr Preet & Dr Dhwani\r\nLOCATION:CB Farm, Adajan, Surat, Gujarat, India\r\nEND:VEVENT\r\nEND:VCALENDAR';let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Preet-and-Dhwani-Wedding.ics';a.click();URL.revokeObjectURL(a.href)}
+</script></body></html>
