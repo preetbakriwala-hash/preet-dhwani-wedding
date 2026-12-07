@@ -389,6 +389,50 @@ footer{background:linear-gradient(180deg,transparent,rgba(220,215,193,.025))}
 @media(max-width:520px){.envelope-inner .fly-title{font-size:clamp(42px,12vw,60px)}}
 @media(prefers-reduced-motion:reduce){.envelope-inner .open-btn{animation:none!important}.envelope-screen.intro-play *{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
+
+/* Stronger word-by-word kinetic typography on the invitation */
+.envelope-inner .fly-label span,
+.envelope-inner .fly-title span,
+.envelope-inner .fly-subtitle span,
+.envelope-inner .fly-subtitle i{transform-origin:center;backface-visibility:hidden}
+.envelope-screen.intro-play .fly-title span:first-child{
+ animation:wordSlamLeft 1.25s .42s cubic-bezier(.12,.92,.18,1) both!important;
+}
+.envelope-screen.intro-play .fly-title span:last-child{
+ animation:wordSlamRight 1.35s .62s cubic-bezier(.12,.92,.18,1) both!important;
+}
+.envelope-screen.intro-play .fly-label span{
+ animation:labelPop .8s cubic-bezier(.12,.92,.18,1) both!important;
+}
+.envelope-screen.intro-play .fly-label span:nth-child(1){animation-delay:.02s!important}
+.envelope-screen.intro-play .fly-label span:nth-child(2){animation-delay:.11s!important}
+.envelope-screen.intro-play .fly-label span:nth-child(3){animation-delay:.20s!important}
+.envelope-screen.intro-play .fly-label span:nth-child(4){animation-delay:.29s!important}
+.envelope-screen.intro-play .fly-label span:nth-child(5){animation-delay:.38s!important}
+.envelope-screen.intro-play .fly-subtitle span,
+.envelope-screen.intro-play .fly-subtitle i{ text-shadow:0 0 18px rgba(220,190,143,.28) }
+@keyframes wordSlamLeft{
+  0%{opacity:0;transform:translate3d(-150px,24px,0) rotateY(48deg) rotate(-7deg) scale(.72);filter:blur(16px);letter-spacing:.12em}
+  62%{opacity:1;transform:translate3d(8px,-3px,0) rotateY(-5deg) scale(1.08);filter:blur(0)}
+  82%{transform:translate3d(-3px,1px,0) rotateY(2deg) scale(.99)}
+  100%{opacity:1;transform:none;filter:none;letter-spacing:inherit}
+}
+@keyframes wordSlamRight{
+  0%{opacity:0;transform:translate3d(150px,-24px,0) rotateY(-48deg) rotate(7deg) scale(.72);filter:blur(16px);letter-spacing:.12em}
+  62%{opacity:1;transform:translate3d(-8px,3px,0) rotateY(5deg) scale(1.08);filter:blur(0)}
+  82%{transform:translate3d(3px,-1px,0) rotateY(-2deg) scale(.99)}
+  100%{opacity:1;transform:none;filter:none;letter-spacing:inherit}
+}
+@keyframes labelPop{
+  0%{opacity:0;transform:translateY(-42px) rotateX(85deg) scale(.7);filter:blur(10px)}
+  70%{opacity:1;transform:translateY(4px) rotateX(-8deg) scale(1.08);filter:blur(0)}
+  100%{opacity:1;transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .envelope-screen.intro-play .fly-title span,
+ .envelope-screen.intro-play .fly-label span{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+
 </style>
 </head>
 <body class="lock">
