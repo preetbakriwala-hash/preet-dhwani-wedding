@@ -51,6 +51,70 @@ footer{text-align:center;padding:60px 20px 34px;border-top:1px solid var(--line)
 .music{transition:background .3s,border-color .3s,color .3s}.music:hover{background:var(--gold);border-color:var(--gold);color:#171812}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-inner:after,.seal,.hero-inner .eyebrow,.hero h1,.hero .surname,.hero-date,.hero-place,.countdown .unit,.reveal.visible .section-head,.reveal.visible .story article,.reveal.visible .shot{animation:none!important}.shot,.shot img,.btn,.music{transition:none!important}}
 
+
+/* Gallery: champagne typography, frosted-glass captions and cinematic motion */
+.gallery{perspective:1100px;gap:14px}
+.gallery .shot{
+  isolation:isolate;
+  border:1px solid rgba(238,225,201,.32);
+  border-radius:3px;
+  background:rgba(231,224,207,.07);
+  box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.16);
+  transform:translateZ(0);
+}
+.gallery .shot:after{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  opacity:.0;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.18) 48%,transparent 72%);
+  transform:translateX(-120%);
+}
+.gallery .shot:hover:after{opacity:1;animation:gallerySheen 1.15s ease forwards}
+@keyframes gallerySheen{to{transform:translateX(120%);opacity:0}}
+.gallery .shot img{z-index:0;transform:scale(1.015);filter:saturate(.82) brightness(.88);animation:galleryFloat 11s ease-in-out infinite alternate}
+.gallery .shot:nth-child(2) img{animation-delay:-3s}
+.gallery .shot:nth-child(3) img{animation-delay:-6s}
+@keyframes galleryFloat{from{transform:scale(1.015)}to{transform:scale(1.075)}}
+.gallery .shot:hover img{transform:scale(1.11);filter:saturate(1.04) brightness(.98)}
+.gallery .shot span{
+  z-index:2;
+  left:12px;right:12px;bottom:12px;
+  padding:15px 17px;
+  border:1px solid rgba(244,232,207,.32);
+  border-radius:2px;
+  color:#f5ead4;
+  font:italic 23px/1.2 var(--serif);
+  letter-spacing:.025em;
+  text-shadow:0 1px 10px rgba(0,0,0,.3);
+  background:linear-gradient(120deg,rgba(31,34,27,.62),rgba(31,34,27,.34));
+  -webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);
+  box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.16);
+  transition:background .45s,border-color .45s,transform .45s;
+}
+.gallery .shot:hover span{background:linear-gradient(120deg,rgba(50,48,37,.76),rgba(35,39,30,.48));border-color:rgba(224,195,147,.68);transform:translateY(-3px)}
+.gallery-note{color:#d9c8a8;letter-spacing:.16em;text-transform:uppercase;font-size:9px;margin-top:22px}
+#gallery .section-head h2{color:#ead9bb;text-shadow:0 4px 28px rgba(199,168,120,.12)}
+#gallery .section-head p{color:#c8c3b7}
+#gallery .eyebrow{color:#d7b987}
+@keyframes galleryEntrance{from{opacity:0;transform:translateY(32px) rotateX(4deg);filter:blur(5px)}to{opacity:1;transform:translateY(0) rotateX(0);filter:blur(0)}}
+#gallery.visible .gallery .shot{animation:galleryEntrance .95s cubic-bezier(.2,.7,.2,1) both}
+#gallery.visible .gallery .shot:nth-child(2){animation-delay:.16s}
+#gallery.visible .gallery .shot:nth-child(3){animation-delay:.3s}
+#gallery.visible .section-head h2{animation:riseIn 1s .12s both}
+@media(max-width:720px){
+ .gallery .shot span{left:8px;right:8px;bottom:8px;padding:12px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery .shot img{animation:none!important}
+ #gallery.visible .gallery .shot,#gallery.visible .section-head h2{animation:none!important}
+ .gallery .shot:after{display:none}
+}
+
 </style>
 </head>
 <body class="lock">
