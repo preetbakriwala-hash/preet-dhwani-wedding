@@ -174,6 +174,30 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 @media(max-width:650px){.quick-actions{right:12px;bottom:12px}.quick-actions button{padding:12px 14px;font-size:9px}.lightbox{gap:5px;padding:55px 8px}.lightbox figure{max-width:calc(100vw - 100px)}.lightbox button{width:36px;height:36px;font-size:22px}.lightbox-close{right:12px;top:12px}}
 @media(prefers-reduced-motion:reduce){.quick-actions button,.toast,.lightbox{transition:none}}
 
+
+/* INTERACTIVE BLESSING STUDIO */
+.blessing-studio{max-width:760px;margin:42px auto 0;padding:clamp(25px,5vw,48px);border:1px solid #ffffffc9;border-radius:16px;background:linear-gradient(135deg,#ffffffa8,#ffffff35);backdrop-filter:blur(26px) saturate(155%);box-shadow:0 25px 70px #59472a18,inset 0 1px 0 #fff;text-align:left}
+.blessing-studio .prompt{font:italic 27px var(--serif);color:#78664b;margin:0 0 20px}
+.blessing-choices{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 25px}
+.blessing-choice{border:1px solid #b49a7066;background:#ffffff55;border-radius:30px;padding:10px 15px;color:var(--ink);font-size:11px;cursor:pointer;transition:all .25s}
+.blessing-choice[aria-pressed="true"],.blessing-choice:hover{background:#a98a5d;color:white;border-color:#a98a5d;transform:translateY(-2px)}
+.blessing-studio label{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.blessing-studio input,.blessing-studio textarea{width:100%;border:1px solid #b49a7055;border-radius:9px;background:#ffffff75;padding:13px 14px;color:var(--ink);font:14px var(--sans);outline:none}
+.blessing-studio textarea{min-height:88px;resize:vertical;line-height:1.6}
+.blessing-studio input:focus,.blessing-studio textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #a98a5d20}
+.blessing-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.blessing-actions button{border:1px solid var(--gold);border-radius:30px;padding:12px 18px;background:#a98a5d;color:white;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.blessing-actions button.secondary{background:#ffffff70;color:var(--ink)}
+.blessing-actions button:hover{transform:translateY(-3px);box-shadow:0 10px 24px #59472a20}
+.blessing-preview{display:none;margin-top:24px;padding:28px 22px;text-align:center;border:1px solid #b49a7066;background:linear-gradient(145deg,#fffaf0,#eee3d2);border-radius:10px;animation:blessingIn .55s var(--motion-ease) both}
+.blessing-preview.show{display:block}
+.blessing-preview .preview-kicker{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.blessing-preview p{font:italic 25px/1.45 var(--serif);color:#51483b;margin:15px auto;max-width:560px}
+.blessing-preview small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+@keyframes blessingIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:650px){.blessing-studio{padding:23px 18px}.blessing-choice{font-size:10px;padding:9px 12px}.blessing-preview p{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.blessing-preview{animation:none}}
+
 </style>
 </head>
 <body class="lock">
@@ -194,6 +218,21 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 <section class="section center" id="invitation"><div class="wrap reveal"><div class="kicker">A message from the family</div><div class="invitation"><div class="salute">Dear family & friends,</div><p>With immense joy and gratitude, we invite you to join us as our family celebrates a beautiful new beginning. It would mean the world to us to have you by our side as our son, <em>Preet</em>, begins his forever with <em>Dhwani</em>.</p><p>Your presence, blessings and good wishes will make this occasion all the more special. We look forward to celebrating this joyous day together with you.</p><div class="parents">Deepa & Pranay Bakriwala<small>With warm regards and love</small></div></div><div class="ornament">✦</div><h2>Two hearts.<br><em>One beautiful beginning.</em></h2><p class="intro">Please join us for the wedding celebration of Preet and Dhwani.</p></div></section>
 <section class="section center" id="celebration"><div class="wrap reveal"><div class="kicker">Save the date</div><h2>The day we've<br><em>been waiting for</em></h2><div class="countdown" aria-label="Countdown"><div class="timebox"><strong id="days">—</strong><span>Days</span></div><div class="timebox"><strong id="hours">—</strong><span>Hours</span></div><div class="timebox"><strong id="minutes">—</strong><span>Minutes</span></div><div class="timebox"><strong id="seconds">—</strong><span>Seconds</span></div></div><div class="details-grid"><div class="detail"><div class="symbol">✧</div><h3>Wedding Day</h3><p>Tuesday<br>16 February 2027</p></div><div class="detail"><div class="symbol">⌖</div><h3>The Venue</h3><p>CB Farm<br>Surat, Gujarat</p></div></div></div></section>
 <section class="section center"><div class="wrap reveal"><div class="kicker">A few moments</div><h2>Love, in <em>frames</em></h2><p class="intro">A little glimpse of the memories and moments that make this journey ours.</p><div class="gallery"><div class="photo tall"><img src="images/photo-1.jpg" alt="Romantic wedding celebration"><div class="photo-label">A day to remember</div></div><div class="gallery-side"><div class="photo"><img src="images/photo-2.jpeg" alt="Wedding flowers and celebration"><div class="photo-label">The little details</div></div><div class="photo"><img src="images/photo-3.JPG" alt="Elegant wedding table setting"><div class="photo-label">Together, always</div></div></div></div></div></section>
+
+<section class="section center" id="blessings"><div class="wrap reveal"><div class="kicker">A little something from you</div><h2>Leave them a<br><em>beautiful wish</em></h2><p class="intro">Choose the feeling, add your own words, and create a little blessing for Preet & Dhwani.</p>
+<div class="blessing-studio">
+ <p class="prompt">What would you wish for their new beginning?</p>
+ <div class="blessing-choices" role="group" aria-label="Choose a blessing theme">
+  <button class="blessing-choice" type="button" aria-pressed="true" data-theme="love">A lifetime of love</button>
+  <button class="blessing-choice" type="button" aria-pressed="false" data-theme="laughter">Endless laughter</button>
+  <button class="blessing-choice" type="button" aria-pressed="false" data-theme="adventure">Beautiful adventures</button>
+  <button class="blessing-choice" type="button" aria-pressed="false" data-theme="togetherness">Always together</button>
+ </div>
+ <label for="blessingName">Your name (optional)</label><input id="blessingName" maxlength="60" placeholder="Your name">
+ <label for="blessingWords">Add a personal note (optional)</label><textarea id="blessingWords" maxlength="240" placeholder="A few words from the heart…"></textarea>
+ <div class="blessing-actions"><button type="button" id="makeBlessing">Create my wish ✦</button><button type="button" class="secondary" id="resetBlessing">Start again</button></div>
+ <div class="blessing-preview" id="blessingPreview" aria-live="polite"><div class="preview-kicker">A blessing for Preet & Dhwani</div><p id="blessingMessage"></p><small id="blessingSignature"></small><div class="blessing-actions" style="justify-content:center"><button type="button" id="copyBlessing">Copy my wish</button><button type="button" class="secondary" id="shareBlessing">Share my wish</button></div></div>
+</div></div></section>
 <section class="section center" id="venue"><div class="wrap reveal"><div class="kicker">We look forward to seeing you</div><h2>Find your way<br><em>to the celebration</em></h2><div class="venue"><div class="venue-copy"><h3>CB Farm</h3><p>Surat, Gujarat, India</p><p>We can't wait to welcome you and celebrate this special day together.</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat" target="_blank" rel="noopener">Open directions ↗</a></div><iframe class="map" title="Map to CB Farm, Surat" loading="lazy" src="https://maps.google.com/maps?q=CB%20Farm%20Surat&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe></div></div></section>
 <section class="closing"><div class="kicker">With love,</div><h2>Deepa & Pranay</h2><p>Awaiting the pleasure of your company.</p><div class="ornament">✦</div><div class="hero-sub">Preet & Dhwani · 16.02.2027</div></section>
 </main>
@@ -322,6 +361,41 @@ document.getElementById('calendarInvite').addEventListener('click',()=>{
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Preet and Dhwani//Wedding Invitation//EN','BEGIN:VEVENT','UID:preet-dhwani-20270216@wedding','DTSTAMP:20261208T000000Z','DTSTART;TZID=Asia/Kolkata:20270216T000000','DTEND;TZID=Asia/Kolkata:20270216T235900','SUMMARY:Wedding of Preet & Dhwani','LOCATION:CB Farm, Surat, Gujarat, India','DESCRIPTION:With love, Deepa & Pranay Bakriwala invite you to celebrate Preet & Dhwani.','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='Preet-and-Dhwani-Wedding.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);notify('Wedding date calendar file saved');
+});
+
+
+/* A small guest interaction: create and share a personal wedding blessing */
+const blessingThemes={
+ love:"May your love grow gentler, stronger and more beautiful with every passing year.",
+ laughter:"May your home always be filled with laughter, little adventures and countless reasons to smile.",
+ adventure:"May every new chapter bring you wonderful adventures and memories worth keeping forever.",
+ togetherness:"May you find comfort in one another, strength in every season and joy in the life you build together."
+};
+let chosenBlessing="love",createdBlessing="";
+document.querySelectorAll(".blessing-choice").forEach(btn=>btn.addEventListener("click",()=>{
+ chosenBlessing=btn.dataset.theme;
+ document.querySelectorAll(".blessing-choice").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+}));
+document.getElementById("makeBlessing").addEventListener("click",()=>{
+ const personal=document.getElementById("blessingWords").value.trim();
+ const name=document.getElementById("blessingName").value.trim();
+ createdBlessing=blessingThemes[chosenBlessing]+(personal?" "+personal:"");
+ document.getElementById("blessingMessage").textContent=createdBlessing;
+ document.getElementById("blessingSignature").textContent=name?"With love, "+name:"With warm wishes";
+ document.getElementById("blessingPreview").classList.add("show");
+ document.getElementById("blessingPreview").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
+});
+document.getElementById("resetBlessing").addEventListener("click",()=>{
+ chosenBlessing="love";document.querySelectorAll(".blessing-choice").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===0)));
+ document.getElementById("blessingName").value="";document.getElementById("blessingWords").value="";
+ document.getElementById("blessingPreview").classList.remove("show");createdBlessing="";
+});
+function blessingText(){return createdBlessing+" — "+(document.getElementById("blessingSignature").textContent)+"\nFor Preet & Dhwani · 16 February 2027"}
+document.getElementById("copyBlessing").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(blessingText());notify("Your wedding wish is copied")}catch(e){notify("Copy isn't available here — you can select the wish above")}
+});
+document.getElementById("shareBlessing").addEventListener("click",async()=>{
+ try{if(navigator.share)await navigator.share({title:"A blessing for Preet & Dhwani",text:blessingText()});else{await navigator.clipboard.writeText(blessingText());notify("Your wish is copied and ready to share")}}catch(e){if(e.name!=="AbortError")notify("Sharing isn't available in this browser")}
 });
 
 </script>
