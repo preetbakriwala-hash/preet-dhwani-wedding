@@ -70,6 +70,45 @@ body{background:radial-gradient(ellipse at 18% 8%,rgba(255,252,244,.96),transpar
 @media(max-width:650px){.invitation,.detail{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.reveal{transform:translateY(35px) scale(.985);filter:blur(3px)}}
 @media(prefers-reduced-motion:reduce){.hero h1,.hero .eyebrow,.hero-sub,.hero-date,.hero h1 span,.scroll-note,.hero:before,.hero:after{animation:none!important}.reveal{filter:none;clip-path:none}}
 
+
+/* SECOND CINEMATIC MOTION LAYER */
+:root{--motion-ease:cubic-bezier(.16,1,.3,1)}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 30%,#fff9 0,transparent 28%),radial-gradient(ellipse at 75% 68%,#c6ad8030 0,transparent 32%);animation:ambientDrift 18s ease-in-out infinite alternate}
+.cover:before{content:"";position:absolute;inset:-40%;pointer-events:none;background:conic-gradient(from 0deg,transparent 0 35%,#fff8 43%,#c5a66b33 48%,transparent 58% 100%);animation:lightSweep 8s linear infinite;opacity:.48}
+.cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#8e775322 100%);opacity:.7}
+.envelope-wrap{position:relative;z-index:1;animation:envelopeFloat 5s ease-in-out infinite}
+.envelope{transform-style:preserve-3d}
+.env-back:after{content:"";position:absolute;left:8%;right:8%;height:150px;bottom:25px;background:linear-gradient(160deg,#fffdf7,#eee3d0);border:1px solid #ffffffc9;box-shadow:0 12px 30px #5a472522;transform:translateY(75px) scale(.82);opacity:0;transition:transform 1s .22s var(--motion-ease),opacity .65s .22s}
+.envelope.open .env-back:after{transform:translateY(-62px) scale(1);opacity:1}
+.envelope.open .env-front{transition:transform .9s .35s var(--motion-ease);transform:translateY(45px);opacity:.92}
+.envelope.open .env-flap{transition:transform .9s var(--motion-ease)}
+.cover .kicker,.cover h2,.cover p,.cover .open-btn{animation:coverTextIn .9s both}
+.cover .kicker{animation-delay:.2s}.cover h2{animation-delay:.36s}.cover p{animation-delay:.5s}.cover .open-btn{animation-delay:.68s}
+.cover.hide .envelope-wrap{animation:envelopeExit .85s var(--motion-ease) both}
+.hero h1 .name-word{display:inline-block;opacity:0;animation:nameReveal 1.35s .35s var(--motion-ease) forwards}
+.hero h1 .name-word.second{animation-delay:.8s}
+.hero h1 .amp{display:block;opacity:0;animation:ampReveal 1.1s .62s var(--motion-ease) forwards}
+.hero-inner{will-change:transform,opacity}
+.scroll-progress{position:fixed;z-index:30;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#9b7b4e,#e6d4ac,#9b7b4e);box-shadow:0 0 12px #b79a68aa;pointer-events:none}
+.reveal{transition-duration:1.25s,1.45s,1.2s,1.2s}
+.reveal.visible{animation:revealSettle .9s .08s both}
+.section .kicker{transition:letter-spacing .9s ease}
+.reveal.visible .kicker{letter-spacing:.38em}
+.detail,.photo,.invitation{will-change:transform}
+.detail{transform-style:preserve-3d}
+.detail:hover{transform:translateY(-10px) rotateX(2deg) rotateY(-1deg)}
+.photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 20%,#fff5 48%,transparent 68%);transform:translateX(-130%);transition:transform 1.1s ease}
+.photo:hover:after{transform:translateX(130%)}
+@keyframes ambientDrift{from{transform:translate3d(-2%,0,0) rotate(-2deg)}to{transform:translate3d(2%,2%,0) rotate(2deg)}}
+@keyframes lightSweep{to{transform:rotate(360deg)}}
+@keyframes envelopeFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-9px) rotate(.4deg)}}
+@keyframes coverTextIn{from{opacity:0;transform:translateY(22px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes envelopeExit{to{transform:translateY(-65px) scale(1.08);opacity:0;filter:blur(8px)}}
+@keyframes nameReveal{0%{opacity:0;transform:translateY(85px) rotateX(-35deg);filter:blur(14px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes ampReveal{from{opacity:0;transform:scale(.45) rotate(-30deg);filter:blur(12px)}to{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}}
+@keyframes revealSettle{0%{filter:brightness(1.12)}100%{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){body:before,.cover:before,.envelope-wrap,.cover .kicker,.cover h2,.cover p,.cover .open-btn,.hero h1 .name-word,.hero h1 .amp{animation:none!important}.hero h1 .name-word,.hero h1 .amp{opacity:1}.scroll-progress{display:none}}
+
 </style>
 </head>
 <body class="lock">
@@ -85,7 +124,7 @@ body{background:radial-gradient(ellipse at 18% 8%,rgba(255,252,244,.96),transpar
 </div>
 <nav class="nav"><a class="brand" href="#home">P <span style="color:var(--gold)">&</span> D</a><div class="navlinks"><a href="#invitation">Invitation</a><a href="#celebration">The day</a><a href="#venue">Venue</a></div><button class="music" id="musicBtn" type="button">♫ Music off</button></nav>
 <audio id="music" loop preload="none"><source src="The%20Long%20Return.mp3" type="audio/mpeg"></audio>
-<header class="hero" id="home"><div class="hero-inner"><div class="eyebrow">With the blessings of our families</div><h1>Preet <span>&</span> Dhwani</h1><div class="hero-sub">A celebration of love, family & forever</div><div class="hero-date"><i></i> 16 February 2027 <i></i></div></div><div class="scroll-note">Scroll to discover</div></header>
+<header class="hero" id="home"><div class="hero-inner"><div class="eyebrow">With the blessings of our families</div><h1><span class="name-word">Preet</span> <span class="amp">&</span> <span class="name-word second">Dhwani</span></h1><div class="hero-sub">A celebration of love, family & forever</div><div class="hero-date"><i></i> 16 February 2027 <i></i></div></div><div class="scroll-note">Scroll to discover</div></header>
 <main>
 <section class="section center" id="invitation"><div class="wrap reveal"><div class="kicker">A message from the family</div><div class="invitation"><div class="salute">Dear family & friends,</div><p>With immense joy and gratitude, we invite you to join us as our family celebrates a beautiful new beginning. It would mean the world to us to have you by our side as our son, <em>Preet</em>, begins his forever with <em>Dhwani</em>.</p><p>Your presence, blessings and good wishes will make this occasion all the more special. We look forward to celebrating this joyous day together with you.</p><div class="parents">Deepa & Pranay Bakriwala<small>With warm regards and love</small></div></div><div class="ornament">✦</div><h2>Two hearts.<br><em>One beautiful beginning.</em></h2><p class="intro">Please join us for the wedding celebration of Preet and Dhwani.</p></div></section>
 <section class="section center" id="celebration"><div class="wrap reveal"><div class="kicker">Save the date</div><h2>The day we've<br><em>been waiting for</em></h2><div class="countdown" aria-label="Countdown"><div class="timebox"><strong id="days">—</strong><span>Days</span></div><div class="timebox"><strong id="hours">—</strong><span>Hours</span></div><div class="timebox"><strong id="minutes">—</strong><span>Minutes</span></div><div class="timebox"><strong id="seconds">—</strong><span>Seconds</span></div></div><div class="details-grid"><div class="detail"><div class="symbol">✧</div><h3>Wedding Day</h3><p>Tuesday<br>16 February 2027</p></div><div class="detail"><div class="symbol">⌖</div><h3>The Venue</h3><p>CB Farm<br>Surat, Gujarat</p></div></div></div></section>
@@ -119,6 +158,35 @@ window.addEventListener('scroll',()=>{
  });
 },{passive:true});
 document.querySelectorAll('.details-grid .detail,.gallery .photo').forEach((el,i)=>{el.style.transitionDelay=(i%3)*110+'ms'});
+
+
+/* Scroll choreography: progress line, gentle depth parallax and card stagger */
+const progress=document.createElement('div');progress.className='scroll-progress';document.body.appendChild(progress);
+let motionPending=false;
+function updateCinematicScroll(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+ const hero=document.querySelector('.hero-inner');
+ if(hero&&scrollY<innerHeight*1.15){
+   const p=Math.min(scrollY/innerHeight,1);
+   hero.style.transform='translate3d(0,'+(scrollY*.17)+'px,0) scale('+(1-p*.045)+')';
+   hero.style.opacity=String(1-p*.5);
+ }
+ document.querySelectorAll('.section').forEach(section=>{
+   const r=section.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0){
+     const drift=(r.top-innerHeight*.5)*-.018;
+     const media=section.querySelector('.invitation,.gallery,.venue,.details-grid');
+     if(media&&!matchMedia('(prefers-reduced-motion: reduce)').matches)media.style.setProperty('--scroll-drift',drift.toFixed(2)+'px');
+   }
+ });
+ motionPending=false;
+}
+window.addEventListener('scroll',()=>{if(!motionPending){motionPending=true;requestAnimationFrame(updateCinematicScroll)}},{passive:true});
+updateCinematicScroll();
+document.querySelectorAll('.details-grid .detail,.gallery .photo').forEach((el,i)=>{
+ el.style.transitionDelay=(i%3)*130+'ms';
+});
 
 </script>
 </body>
