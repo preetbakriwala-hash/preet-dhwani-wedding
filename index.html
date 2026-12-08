@@ -155,6 +155,25 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 @media(max-width:650px){.invitation,.detail{border-radius:9px}.detail:hover,.photo:hover{transform:translateY(-4px) scale(1.01)}.invitation{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero-inner,.invitation,.scroll-note:after{animation:none!important}.photo,.detail,.open-btn,.music{transition:none!important}.invitation:after,.detail:after{display:none}}
 
+
+/* TAP-TO-EXPLORE INTERACTIONS */
+.quick-actions{position:fixed;z-index:12;right:22px;bottom:22px;display:flex;gap:9px}
+.quick-actions button{border:1px solid #ffffffc9;border-radius:40px;padding:13px 18px;background:rgba(255,255,255,.48);color:var(--ink);font:10px var(--sans);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:0 12px 35px #59472a20,inset 0 1px 0 #fff;cursor:pointer;transition:transform .3s,background .3s}
+.quick-actions button:hover{transform:translateY(-5px) scale(1.04);background:#ffffffc9}
+.photo{cursor:zoom-in}.photo:focus-visible,.quick-actions button:focus-visible,.lightbox button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.toast{position:fixed;z-index:40;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 20px;border:1px solid #ffffffd9;border-radius:30px;background:rgba(255,255,255,.72);backdrop-filter:blur(20px);box-shadow:0 12px 35px #59472a22;font-size:11px;letter-spacing:.08em;transition:all .35s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.lightbox{position:fixed;z-index:50;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,35px);padding:50px 20px;background:rgba(28,25,20,.88);backdrop-filter:blur(22px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox figure{margin:0;max-width:min(78vw,1000px);max-height:82vh;text-align:center}
+.lightbox figure img{display:block;max-width:100%;max-height:75vh;object-fit:contain;border:1px solid #ffffff70;border-radius:8px;box-shadow:0 25px 90px #0008}
+.lightbox figcaption{margin-top:15px;color:#f6eee1;font:italic 24px var(--serif)}
+.lightbox button{border:1px solid #ffffff65;background:#ffffff18;color:white;width:46px;height:46px;border-radius:50%;font-size:28px;cursor:pointer;transition:background .25s,transform .25s}
+.lightbox button:hover{background:#ffffff38;transform:scale(1.08)}
+.lightbox-close{position:absolute;right:24px;top:22px}.lightbox-arrow{flex:0 0 auto}.lightbox-count{position:absolute;bottom:22px;color:#ffffffa8;font-size:10px;letter-spacing:.2em}
+@media(max-width:650px){.quick-actions{right:12px;bottom:12px}.quick-actions button{padding:12px 14px;font-size:9px}.lightbox{gap:5px;padding:55px 8px}.lightbox figure{max-width:calc(100vw - 100px)}.lightbox button{width:36px;height:36px;font-size:22px}.lightbox-close{right:12px;top:12px}}
+@media(prefers-reduced-motion:reduce){.quick-actions button,.toast,.lightbox{transition:none}}
+
 </style>
 </head>
 <body class="lock">
@@ -178,6 +197,19 @@ body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
 <section class="section center" id="venue"><div class="wrap reveal"><div class="kicker">We look forward to seeing you</div><h2>Find your way<br><em>to the celebration</em></h2><div class="venue"><div class="venue-copy"><h3>CB Farm</h3><p>Surat, Gujarat, India</p><p>We can't wait to welcome you and celebrate this special day together.</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat" target="_blank" rel="noopener">Open directions ↗</a></div><iframe class="map" title="Map to CB Farm, Surat" loading="lazy" src="https://maps.google.com/maps?q=CB%20Farm%20Surat&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe></div></div></section>
 <section class="closing"><div class="kicker">With love,</div><h2>Deepa & Pranay</h2><p>Awaiting the pleasure of your company.</p><div class="ornament">✦</div><div class="hero-sub">Preet & Dhwani · 16.02.2027</div></section>
 </main>
+
+<div class="quick-actions" aria-label="Invitation actions">
+ <button type="button" id="shareInvite" aria-label="Share invitation">↗ <span>Share</span></button>
+ <button type="button" id="calendarInvite" aria-label="Add wedding to calendar">＋ <span>Save date</span></button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Wedding photo viewer">
+ <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">×</button>
+ <button class="lightbox-arrow prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+ <figure><img id="lightboxImage" alt=""><figcaption id="lightboxCaption"></figcaption></figure>
+ <button class="lightbox-arrow next" id="lightboxNext" aria-label="Next photo">›</button>
+ <div class="lightbox-count" id="lightboxCount"></div>
+</div>
 <footer>Made with love for Preet & Dhwani · 2027</footer>
 <script>
 const cover=document.getElementById('cover'),env=document.getElementById('envelope');
@@ -254,6 +286,43 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  }),{threshold:.22});
  document.querySelectorAll('.details-grid .detail,.gallery .photo').forEach(el=>punchObserver.observe(el));
 }
+
+
+/* Gallery lightbox: tap a photo, swipe through, close with Escape */
+const galleryPhotos=[...document.querySelectorAll('.gallery .photo')];
+const lightbox=document.getElementById('lightbox'),lbImage=document.getElementById('lightboxImage'),lbCaption=document.getElementById('lightboxCaption'),lbCount=document.getElementById('lightboxCount');
+let photoIndex=0;
+function showPhoto(index){
+ photoIndex=(index+galleryPhotos.length)%galleryPhotos.length;
+ const card=galleryPhotos[photoIndex],img=card.querySelector('img');
+ lbImage.src=img.src;lbImage.alt=img.alt;lbCaption.textContent=card.querySelector('.photo-label')?.textContent||img.alt;
+ lbCount.textContent=(photoIndex+1)+' / '+galleryPhotos.length;
+}
+function openPhoto(index){showPhoto(index);lightbox.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lightboxClose').focus()}
+function closePhoto(){lightbox.classList.remove('open');document.body.style.overflow=''}
+galleryPhotos.forEach((card,i)=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');card.setAttribute('aria-label','View photo: '+(card.querySelector('.photo-label')?.textContent||'Wedding photo'));card.addEventListener('click',()=>openPhoto(i));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(i)}})});
+document.getElementById('lightboxClose').addEventListener('click',closePhoto);
+document.getElementById('lightboxPrev').addEventListener('click',()=>showPhoto(photoIndex-1));
+document.getElementById('lightboxNext').addEventListener('click',()=>showPhoto(photoIndex+1));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});
+document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')showPhoto(photoIndex-1);if(e.key==='ArrowRight')showPhoto(photoIndex+1)});
+let touchStart=0;lightbox.addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].screenX},{passive:true});lightbox.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStart;if(Math.abs(dx)>55)showPhoto(photoIndex+(dx<0?1:-1))},{passive:true});
+
+/* Share the live invitation using native share where supported */
+const toast=document.getElementById('toast');let toastTimer;
+function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2400)}
+document.getElementById('shareInvite').addEventListener('click',async()=>{
+ const data={title:'Preet & Dhwani — Wedding Invitation',text:'Deepa & Pranay Bakriwala warmly invite you to celebrate the wedding of Preet & Dhwani on 16 February 2027 at CB Farm, Surat.',url:location.href};
+ try{if(navigator.share){await navigator.share(data)}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(data.text+' '+data.url);notify('Invitation link copied — share it with your loved ones!')}else{notify('Copy the website link from your browser to share')}}
+ catch(e){if(e.name!=='AbortError')notify('Sharing is not available in this browser')}
+});
+
+/* Create a calendar file locally when guests tap Save date */
+document.getElementById('calendarInvite').addEventListener('click',()=>{
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Preet and Dhwani//Wedding Invitation//EN','BEGIN:VEVENT','UID:preet-dhwani-20270216@wedding','DTSTAMP:20261208T000000Z','DTSTART;TZID=Asia/Kolkata:20270216T000000','DTEND;TZID=Asia/Kolkata:20270216T235900','SUMMARY:Wedding of Preet & Dhwani','LOCATION:CB Farm, Surat, Gujarat, India','DESCRIPTION:With love, Deepa & Pranay Bakriwala invite you to celebrate Preet & Dhwani.','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+ const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Preet-and-Dhwani-Wedding.ics';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);notify('Wedding date calendar file saved');
+});
 
 </script>
 </body>
