@@ -433,3 +433,10 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
 </script>
 </body>
 </html>
+
+/* MOBILE NAME FIT: keep both full names comfortably inside narrow screens */
+.hero h1 .name-word{white-space:nowrap}
+@media(max-width:650px){
+  .hero h1{font-size:clamp(58px,13vw,76px);line-height:.9;letter-spacing:-.06em}
+  .hero h1 .name-word{font-size:.72em;white-space:nowrap}
+}
