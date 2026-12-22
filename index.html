@@ -400,6 +400,14 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
  filter:brightness(1)!important;
  animation:memoryMusicBloom 1.15s cubic-bezier(.16,1,.3,1) both!important;
 }
+
+/* iPhone-safe gallery sequence: reveal each photo as the gallery enters view. */
+.memories .memory-photo{opacity:0!important;transform:translate3d(0,28px,0) scale(.96)!important;filter:brightness(.86)!important;animation:none!important;}
+.memories.memory-sequence-started .memory-photo{animation:galleryPhotoSequence .95s cubic-bezier(.16,1,.3,1) both!important;}
+.memories.memory-sequence-started .memory-photo:nth-child(2){animation-delay:2.2s!important;}
+.memories.memory-sequence-started .memory-photo:nth-child(3){animation-delay:4.4s!important;}
+@keyframes galleryPhotoSequence{0%{opacity:0;transform:translate3d(0,28px,0) scale(.96);filter:brightness(.82)}65%{opacity:1;filter:brightness(1.12)}100%{opacity:1;transform:none;filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.memories .memory-photo,.memories.memory-sequence-started .memory-photo{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
@@ -489,23 +497,28 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 const musicButton=document.getElementById('music');
 const weddingAudio=new Audio('./wedding-music.mp3');
 weddingAudio.loop=true;
-let revealedMemoryCount=0;
-const memoryCueTimes=[84,148,184];
-const memoryPhotos=[...document.querySelectorAll('.memories .memory-photo')];
-function syncMemoryPhotos(){
- while(revealedMemoryCount<memoryPhotos.length&&weddingAudio.currentTime>=memoryCueTimes[revealedMemoryCount]){
-  memoryPhotos[revealedMemoryCount].classList.add('music-photo-revealed');
-  revealedMemoryCount++;
- }
+// Start the gallery's three-photo reveal when the visitor reaches it.
+const memoriesSection=document.querySelector('.memories');
+let memorySequenceStarted=false;
+function startMemorySequence(){
+ if(memorySequenceStarted)return;
+ memorySequenceStarted=true;
+ memoriesSection.classList.add('memory-sequence-started');
 }
-function resetMemoryPhotos(){
- revealedMemoryCount=0;
- memoryPhotos.forEach(photo=>photo.classList.remove('music-photo-revealed'));
+if('IntersectionObserver' in window){
+ const memoryEntryObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   startMemorySequence();
+   memoryEntryObserver.disconnect();
+  }
+ },{threshold:0.18});
+ memoryEntryObserver.observe(memoriesSection);
+}else{
+ window.addEventListener('scroll',()=>{
+  const r=memoriesSection.getBoundingClientRect();
+  if(r.top<window.innerHeight*.82&&r.bottom>0)startMemorySequence();
+ },{passive:true});
 }
-weddingAudio.addEventListener('timeupdate',syncMemoryPhotos);
-weddingAudio.addEventListener('seeked',syncMemoryPhotos);
-weddingAudio.addEventListener('play',syncMemoryPhotos);
-weddingAudio.addEventListener('ended',resetMemoryPhotos);
 function prepareMusicAnalysis(){}
 weddingAudio.preload='auto';
 musicButton.title='Play wedding music';
