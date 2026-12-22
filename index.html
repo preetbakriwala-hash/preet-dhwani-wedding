@@ -413,28 +413,11 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 @keyframes filmFrameReel{0%{opacity:0;transform:translate3d(0,52px,0) rotateY(-9deg) scale(.92);filter:blur(7px)}60%{opacity:1;filter:blur(0);transform:translate3d(0,-5px,0) rotateY(2deg) scale(1.015)}100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.memories .film-frame{opacity:1;transform:none;filter:none;animation:none!important}}
 
-/* Grand film-reel reveal: frames stay concealed until their own entrance. */
+/* Reliable gallery fallback: photos are always visible; no audio or scroll trigger required. */
 .memories .memory-filmstrip{perspective:1200px}
-.memories .film-frame{position:relative;isolation:isolate;overflow:hidden;opacity:0;visibility:hidden;transform:translate3d(0,65px,0) rotateX(18deg) rotateY(-13deg) scale(.82);transform-origin:50% 80%;filter:blur(10px) brightness(.55);clip-path:inset(0 0 100% 0 round 5px);}
-.memories .film-frame:after{content:"";position:absolute;z-index:5;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 25%,rgba(255,247,218,.92) 48%,rgba(255,255,255,.22) 54%,transparent 72%);transform:translateX(-130%) skewX(-12deg)}
-.memories .film-frame img{transform:scale(1.16);filter:brightness(.65) saturate(.7);}
-.memories.memories-revealed .film-frame{visibility:visible;animation:filmCurtainReveal 1.65s cubic-bezier(.16,1,.3,1) forwards;}
-.memories.memories-revealed .film-frame:nth-child(1){animation-delay:.15s}
-.memories.memories-revealed .film-frame:nth-child(2){animation-delay:1.35s}
-.memories.memories-revealed .film-frame:nth-child(3){animation-delay:2.55s}
-.memories.memories-revealed .film-frame:after{animation:filmLightSweep 1.15s ease-out both}
-.memories.memories-revealed .film-frame:nth-child(1):after{animation-delay:.65s}
-.memories.memories-revealed .film-frame:nth-child(2):after{animation-delay:1.85s}
-.memories.memories-revealed .film-frame:nth-child(3):after{animation-delay:3.05s}
-.memories.memories-revealed .film-frame img{animation:filmImageFocus 1.8s cubic-bezier(.16,1,.3,1) both}
-.memories.memories-revealed .film-frame:nth-child(1) img{animation-delay:.15s}
-.memories.memories-revealed .film-frame:nth-child(2) img{animation-delay:1.35s}
-.memories.memories-revealed .film-frame:nth-child(3) img{animation-delay:2.55s}
-@keyframes filmCurtainReveal{0%{opacity:0;visibility:visible;clip-path:inset(0 0 100% 0 round 5px);transform:translate3d(0,65px,0) rotateX(18deg) rotateY(-13deg) scale(.82);filter:blur(10px) brightness(.55)}48%{opacity:1;clip-path:inset(0 0 0 0 round 5px);filter:blur(0) brightness(1.12)}72%{transform:translate3d(0,-9px,0) rotateX(-2deg) rotateY(2deg) scale(1.025)}100%{opacity:1;visibility:visible;clip-path:inset(0 0 0 0 round 5px);transform:none;filter:blur(0) brightness(1)}}
-@keyframes filmImageFocus{0%{transform:scale(1.16);filter:brightness(.65) saturate(.7)}65%{filter:brightness(1.13) saturate(1.05)}100%{transform:scale(1);filter:brightness(1) saturate(.9)}}
-@keyframes filmLightSweep{0%{opacity:0;transform:translateX(-130%) skewX(-12deg)}35%{opacity:1}100%{opacity:0;transform:translateX(130%) skewX(-12deg)}}
-@media(max-width:700px){.memories .film-frame{transform-origin:50% 85%;backface-visibility:hidden;-webkit-backface-visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.memories .film-frame{opacity:1;visibility:visible;transform:none;filter:none;clip-path:none;animation:none!important}.memories .film-frame img{transform:none;filter:none;animation:none!important}.memories .film-frame:after{display:none}}
+.memories .film-frame{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important;animation:none!important}
+.memories .film-frame img{transform:none!important;filter:none!important;animation:none!important}
+.memories .film-frame:after{display:none!important}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
@@ -524,27 +507,7 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 const musicButton=document.getElementById('music');
 const weddingAudio=new Audio('./wedding-music.mp3');
 weddingAudio.loop=true;
-// Reveal the three film frames in sequence when the gallery enters view.
-const memoriesSection=document.querySelector('.memories');
-let memoriesRevealed=false;
-function revealMemories(){
- if(memoriesRevealed||!memoriesSection)return;
- const r=memoriesSection.getBoundingClientRect();
- if(r.top<window.innerHeight*.88&&r.bottom>0){
-  memoriesRevealed=true;
-  memoriesSection.classList.add('memories-revealed');
- }
-}
-window.addEventListener('scroll',revealMemories,{passive:true});
-window.addEventListener('resize',revealMemories,{passive:true});
-window.addEventListener('pageshow',revealMemories);
-if('IntersectionObserver' in window&&memoriesSection){
- const memoriesObserver=new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting))revealMemories();
- },{threshold:0,rootMargin:'0px 0px 10% 0px'});
- memoriesObserver.observe(memoriesSection);
-}
-requestAnimationFrame(revealMemories);
+// Gallery photos remain visible without waiting for scroll or music.
 function prepareMusicAnalysis(){}
 weddingAudio.preload='auto';
 musicButton.title='Play wedding music';
