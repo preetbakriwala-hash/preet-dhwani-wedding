@@ -509,6 +509,25 @@ body.petal-paused .golden-petal,body.petal-paused .rose-petal{animation-play-sta
 @media(prefers-reduced-motion:reduce){.firefly,.diya i,.ornament{animation:none!important}.firefly{opacity:.45}}
 
 
+
+/* Viewport-width safety: keep all Memories text and glass panel inside iPhone width. */
+@media(max-width:700px){
+  .memories{width:100%;max-width:100%;overflow:hidden;padding-left:14px;padding-right:14px;box-sizing:border-box}
+  .memories .section-inner{
+    width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+    padding:24px 12px;border-radius:22px;
+  }
+  .memories .section-inner>*{max-width:100%;min-width:0}
+  .memories .kicker{font-size:9px;letter-spacing:.22em;overflow-wrap:anywhere}
+  .memories h2{font-size:clamp(42px,11vw,58px);line-height:.98;margin:17px 0}
+  .memories .section-inner>p{width:100%;max-width:100%;padding:0 3px;font-size:16px;line-height:1.55;overflow-wrap:break-word}
+  .memories .memory-filmstrip{
+    width:calc(100% + 12px);max-width:none;margin:22px -6px 0;
+    padding:5px 6px 16px;box-sizing:border-box;
+  }
+  .memories .film-frame{flex-basis:82%;box-sizing:border-box}
+}
+
 /* Mobile refinement for Our Memories: compact film cards with clear swipe affordance. */
 @media(max-width:700px){
   .memories .section-inner{width:100%;max-width:100%;overflow:visible}
