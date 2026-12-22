@@ -510,16 +510,19 @@ body.petal-paused .golden-petal,body.petal-paused .rose-petal{animation-play-sta
 
 /* Fine constellation tracing around the couple's names. */
 .intro{position:relative}
-.name-constellation{position:absolute;z-index:7;left:50%;top:50%;width:min(94vw,900px);height:auto;max-height:44vh;overflow:visible;transform:translate(-50%,-51%);pointer-events:none;opacity:.78}
-.constellation-lines{fill:none;stroke:rgba(238,211,145,.48);stroke-width:1;stroke-dasharray:5 9;stroke-linecap:round;animation:constellationTrace 8s ease-in-out infinite alternate}
-.constellation-stars{fill:#ffe8ae;filter:drop-shadow(0 0 4px rgba(255,220,145,.95));animation:constellationTwinkle 4s ease-in-out infinite alternate}
-.constellation-stars circle:nth-child(3n){animation:starPulse 2.8s ease-in-out infinite alternate;transform-origin:center}
-@keyframes constellationTrace{from{stroke-dashoffset:110;opacity:.25}to{stroke-dashoffset:0;opacity:.8}}
-@keyframes constellationTwinkle{from{opacity:.48}to{opacity:1}}
-@keyframes starPulse{from{opacity:.35}to{opacity:1}}
+.name-constellation{position:absolute;z-index:7;left:50%;top:50%;width:min(94vw,900px);height:auto;max-height:44vh;overflow:visible;transform:translate(-50%,-51%) scale(.94);transform-origin:center;pointer-events:none;opacity:0;visibility:hidden}
+.constellation-lines{fill:none;stroke:rgba(238,211,145,.48);stroke-width:1;stroke-dasharray:5 9;stroke-linecap:round;opacity:0}
+.constellation-stars{fill:#ffe8ae;filter:drop-shadow(0 0 4px rgba(255,220,145,.95));opacity:0}
+.constellation-stars circle:nth-child(3n){transform-origin:center}
+.intro.ceremony-complete .name-constellation{visibility:visible;animation:constellationArrive .9s .08s cubic-bezier(.16,.8,.2,1) both}
+.intro.ceremony-complete .constellation-lines{animation:constellationDraw 1.35s .12s ease-out both}
+.intro.ceremony-complete .constellation-stars{animation:constellationSparkle .75s .48s ease-out both}
+@keyframes constellationArrive{from{opacity:0;transform:translate(-50%,-51%) scale(.94)}to{opacity:.78;transform:translate(-50%,-51%) scale(1)}}
+@keyframes constellationDraw{from{stroke-dashoffset:180;opacity:0}to{stroke-dashoffset:0;opacity:.85}}
+@keyframes constellationSparkle{0%{opacity:0}65%{opacity:1}100%{opacity:.9}}
 .intro .intro-copy{z-index:8}
-@media(max-width:700px){.name-constellation{width:110vw;top:49%;opacity:.58}.constellation-lines{stroke-width:1.4;stroke-dasharray:3 10}}
-@media(prefers-reduced-motion:reduce){.constellation-lines,.constellation-stars,.constellation-stars circle{animation:none!important}}
+@media(max-width:700px){.name-constellation{width:110vw;top:49%}.constellation-lines{stroke-width:1.4;stroke-dasharray:3 10}}
+@media(prefers-reduced-motion:reduce){.intro.ceremony-complete .name-constellation{opacity:.65;visibility:visible;transform:translate(-50%,-51%)}.constellation-lines{opacity:.7}.constellation-stars{opacity:.9}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
