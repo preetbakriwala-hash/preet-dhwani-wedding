@@ -583,6 +583,55 @@ body.petal-paused .golden-petal,body.petal-paused .rose-petal{animation-play-sta
 
 /* Keep the opening scene as a true first screen until the invitation is entered. */
 body.intro-locked{position:fixed;top:var(--intro-lock-top,0px);left:0;right:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none}
+
+/* Smooth, lightweight opening animations — especially for mobile GPUs. */
+.intro .intro-copy,
+.intro .intro-copy .eyebrow,
+.intro .intro-copy .names,
+.intro .intro-copy .intro-date,
+.intro .moon,
+.intro .stars,
+.intro .garden-canopy,
+.intro .fairy-lights,
+.intro .garden-horizon,
+.intro .petal,
+.intro .butterfly,
+.intro .firefly{
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.intro .intro-copy{animation-timing-function:cubic-bezier(.22,.75,.18,1)}
+.intro .intro-copy .eyebrow,
+.intro .intro-copy .intro-date{animation-timing-function:cubic-bezier(.22,.75,.18,1)}
+.intro .intro-copy .names{animation-timing-function:cubic-bezier(.16,1,.3,1),ease-in-out}
+.reveal{transition:opacity .9s ease,transform .95s cubic-bezier(.16,1,.3,1),filter .9s ease}
+.section-inner.reveal{will-change:auto}
+.section-inner.reveal.visible{will-change:auto}
+@media(max-width:700px){
+  .intro{isolation:isolate}
+  .intro .ambient{animation:none!important;filter:none!important;opacity:.65}
+  .intro .stars{animation:introStars 1.6s .1s ease-out forwards!important;background-size:105px 115px,147px 151px}
+  .intro .moon{animation:introMoon 1.45s .25s cubic-bezier(.16,1,.3,1) forwards!important;box-shadow:0 0 28px rgba(247,228,192,.32)}
+  .intro .intro-copy{animation:copyRevealMobile 1.25s .8s cubic-bezier(.16,1,.3,1) both!important}
+  .intro .intro-copy .eyebrow{animation:lineRevealMobile .75s .95s cubic-bezier(.16,1,.3,1) both!important}
+  .intro .intro-copy .names{animation:nameEntranceMobile 1.2s 1.12s cubic-bezier(.16,1,.3,1) both!important}
+  .intro .intro-copy .intro-date{animation:lineRevealMobile .75s 1.65s cubic-bezier(.16,1,.3,1) both!important}
+  .intro .intro-copy .wedding-countdown{animation:lineRevealMobile .8s 1.85s cubic-bezier(.16,1,.3,1) both}
+  .intro .petal{animation-duration:19s!important}
+  .intro .butterfly{animation-duration:13s!important}
+  .intro .firefly{animation:none!important;opacity:.45;filter:none!important}
+  .intro .fairy-lights:before{animation-duration:4.5s!important;filter:none}
+  .intro .garden-canopy{filter:none}
+  .section:after{animation-duration:20s}
+  .section-inner.reveal{filter:none;transform:translate3d(0,18px,0) scale(.99);transition:opacity .8s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+  .section-inner.reveal.visible{filter:none;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes copyRevealMobile{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes lineRevealMobile{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes nameEntranceMobile{from{opacity:0;transform:translate3d(0,25px,0) scale(.97)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ .intro .intro-copy,.intro .intro-copy .eyebrow,.intro .intro-copy .names,.intro .intro-copy .intro-date,.intro .intro-copy .wedding-countdown{animation:none!important}
+}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
