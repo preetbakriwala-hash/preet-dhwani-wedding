@@ -517,7 +517,7 @@ const weddingAudio=new Audio('./wedding-music.mp3');
 weddingAudio.loop=true;
 // Reveal each memory on a bright musical lift in the supplied soundtrack.
 const memoryFrames=[...document.querySelectorAll('.memories .film-frame')];
-const memoryMusicCues=[85.2,145.4,172.4];
+const memoryMusicCues=[92.0,145.5,172.5];
 function syncMemoryFrames(){
  const time=weddingAudio.currentTime;
  memoryFrames.forEach((frame,index)=>{
@@ -526,7 +526,8 @@ function syncMemoryFrames(){
 }
 weddingAudio.addEventListener('timeupdate',syncMemoryFrames);
 weddingAudio.addEventListener('seeked',syncMemoryFrames);
-weddingAudio.addEventListener('play',syncMemoryFrames);
+weddingAudio.addEventListener('playing',syncMemoryFrames);
+weddingAudio.addEventListener('loadedmetadata',syncMemoryFrames);
 function prepareMusicAnalysis(){syncMemoryFrames();}
 weddingAudio.preload='auto';
 musicButton.title='Play wedding music';
