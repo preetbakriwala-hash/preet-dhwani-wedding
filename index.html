@@ -430,12 +430,18 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 @keyframes memoryPhotoSettle{0%{opacity:.72;transform:translateY(22px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.memories .film-frame,.memories .film-frame img{animation:none!important;transition:none!important}}
 
-/* Falling golden petals — an ambient layer that preserves the existing design. */
-.golden-petal-layer{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none;contain:layout paint}
-.golden-petal{position:absolute;top:-12vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.55);border-radius:100% 0 100% 0;opacity:0;background:linear-gradient(135deg,rgba(255,244,190,.98) 0%,rgba(221,174,76,.94) 42%,rgba(153,104,31,.88) 100%);box-shadow:0 0 9px rgba(232,190,91,.22);transform:rotate(var(--rot));animation:goldPetalFall var(--duration) linear var(--delay) infinite}
-.golden-petal:after{content:"";position:absolute;left:48%;top:12%;width:1px;height:76%;background:rgba(255,248,211,.48);transform:rotate(12deg);transform-origin:top}
-@keyframes goldPetalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(var(--rot))}8%{opacity:var(--opacity)}45%{transform:translate3d(var(--drift),48vh,0) rotate(calc(var(--rot) + 170deg))}92%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-0.55),112vh,0) rotate(calc(var(--rot) + 390deg))}}
-@media(max-width:700px){.golden-petal-layer{opacity:.82}.golden-petal{box-shadow:none}}
+/* Cinematic rose-and-gold petal shower: abundant in the intro, gentle afterwards. */
+.golden-petal-layer{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;contain:layout paint}
+.golden-petal,.rose-petal{position:absolute;top:-12vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.5);opacity:0;transform:rotate(var(--rot));animation:petalFall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
+.golden-petal{border-radius:100% 0 100% 0;background:linear-gradient(135deg,#fff1b7 0%,#dfb451 48%,#a66e24 100%);box-shadow:0 0 8px rgba(232,190,91,.2)}
+.rose-petal{border-radius:85% 15% 75% 25%;background:linear-gradient(135deg,#ffe0d7 0%,#d98583 48%,#9f4d5d 100%);box-shadow:0 0 8px rgba(190,94,105,.16)}
+.golden-petal:after,.rose-petal:after{content:"";position:absolute;left:48%;top:12%;width:1px;height:76%;background:rgba(255,248,230,.42);transform:rotate(12deg);transform-origin:top}
+@keyframes petalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(var(--rot))}8%{opacity:var(--opacity)}45%{transform:translate3d(var(--drift),48vh,0) rotate(calc(var(--rot) + 170deg))}92%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-0.55),112vh,0) rotate(calc(var(--rot) + 390deg))}}
+/* Once the opening scene has passed, keep only a sparse, slow drift. */
+body.calm-petals .golden-petal,body.calm-petals .rose-petal{animation-duration:calc(var(--duration)*1.55);opacity:0}
+body.calm-petals .golden-petal:nth-of-type(n+9),body.calm-petals .rose-petal:nth-of-type(n+9){display:none}
+body.calm-petals .golden-petal,body.calm-petals .rose-petal{--opacity:.22}
+@media(max-width:700px){.golden-petal-layer{opacity:.9}.golden-petal,.rose-petal{box-shadow:none;will-change:transform,opacity}body.calm-petals .golden-petal:nth-of-type(n+5),body.calm-petals .rose-petal:nth-of-type(n+5){display:none}}
 @media(prefers-reduced-motion:reduce){.golden-petal-layer{display:none}}
 
 /* Premium polish pass: preserve the existing palette, layout and content. */
@@ -476,37 +482,56 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
  .section-inner.reveal:not(.visible){opacity:1!important}
 }
 
-/* Keep the golden petal shower visible over the intro garden, behind the text. */
-.intro>.golden-petal-layer{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;contain:layout paint}
-.intro>.golden-petal-layer .golden-petal{z-index:6}
+/* Petals sit above scenery but below invitation copy. */
+.golden-petal-layer{z-index:5}
 .intro .intro-copy{position:relative;z-index:8}
 .intro .celebrate-enter{z-index:9}
 .intro .cinematic-wash{z-index:10;pointer-events:none}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
-
-
-<section class="intro" id="home"><div class="golden-petal-layer" aria-hidden="true">
-<i class="golden-petal" style="--x:4%;--w:7px;--rot:0deg;--duration:15s;--delay:-0s;--drift:-18px;--opacity:0.42"></i>
-<i class="golden-petal" style="--x:41%;--w:10px;--rot:31deg;--duration:17s;--delay:-2.7s;--drift:29px;--opacity:0.53"></i>
-<i class="golden-petal" style="--x:78%;--w:13px;--rot:62deg;--duration:19s;--delay:-5.4s;--drift:-40px;--opacity:0.64"></i>
-<i class="golden-petal" style="--x:15%;--w:16px;--rot:93deg;--duration:21s;--delay:-8.100000000000001s;--drift:51px;--opacity:0.75"></i>
-<i class="golden-petal" style="--x:52%;--w:7px;--rot:124deg;--duration:23s;--delay:-10.8s;--drift:-62px;--opacity:0.42"></i>
-<i class="golden-petal" style="--x:89%;--w:10px;--rot:155deg;--duration:25s;--delay:-13.5s;--drift:18px;--opacity:0.53"></i>
-<i class="golden-petal" style="--x:26%;--w:13px;--rot:186deg;--duration:27s;--delay:-16.200000000000003s;--drift:-29px;--opacity:0.64"></i>
-<i class="golden-petal" style="--x:63%;--w:16px;--rot:217deg;--duration:15s;--delay:-18.900000000000002s;--drift:40px;--opacity:0.75"></i>
-<i class="golden-petal" style="--x:0%;--w:7px;--rot:248deg;--duration:17s;--delay:-21.6s;--drift:-51px;--opacity:0.42"></i>
-<i class="golden-petal" style="--x:37%;--w:10px;--rot:279deg;--duration:19s;--delay:-1.3000000000000007s;--drift:62px;--opacity:0.53"></i>
-<i class="golden-petal" style="--x:74%;--w:13px;--rot:310deg;--duration:21s;--delay:-4s;--drift:-18px;--opacity:0.64"></i>
-<i class="golden-petal" style="--x:11%;--w:16px;--rot:341deg;--duration:23s;--delay:-6.700000000000003s;--drift:29px;--opacity:0.75"></i>
-<i class="golden-petal" style="--x:48%;--w:7px;--rot:372deg;--duration:25s;--delay:-9.400000000000006s;--drift:-40px;--opacity:0.42"></i>
-<i class="golden-petal" style="--x:85%;--w:10px;--rot:403deg;--duration:27s;--delay:-12.100000000000001s;--drift:51px;--opacity:0.53"></i>
-<i class="golden-petal" style="--x:22%;--w:13px;--rot:434deg;--duration:15s;--delay:-14.800000000000004s;--drift:-62px;--opacity:0.64"></i>
-<i class="golden-petal" style="--x:59%;--w:16px;--rot:465deg;--duration:17s;--delay:-17.5s;--drift:18px;--opacity:0.75"></i>
-<i class="golden-petal" style="--x:96%;--w:7px;--rot:496deg;--duration:19s;--delay:-20.200000000000003s;--drift:-29px;--opacity:0.42"></i>
-<i class="golden-petal" style="--x:33%;--w:10px;--rot:527deg;--duration:21s;--delay:-22.900000000000006s;--drift:40px;--opacity:0.53"></i>
+<div class="golden-petal-layer" aria-hidden="true">
+<i class="golden-petal" style="--x:4%;--w:7px;--rot:0deg;--duration:12s;--delay:-0s;--drift:-14px;--opacity:0.55"></i>
+<i class="golden-petal" style="--x:33%;--w:10px;--rot:37deg;--duration:14s;--delay:-1.37s;--drift:24px;--opacity:0.65"></i>
+<i class="golden-petal" style="--x:62%;--w:13px;--rot:74deg;--duration:16s;--delay:-2.74s;--drift:-34px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:91%;--w:16px;--rot:111deg;--duration:18s;--delay:-4.11s;--drift:44px;--opacity:0.85"></i>
+<i class="golden-petal" style="--x:20%;--w:7px;--rot:148deg;--duration:20s;--delay:-5.48s;--drift:-54px;--opacity:0.55"></i>
+<i class="golden-petal" style="--x:49%;--w:10px;--rot:185deg;--duration:22s;--delay:-6.8500000000000005s;--drift:14px;--opacity:0.65"></i>
+<i class="golden-petal" style="--x:78%;--w:13px;--rot:222deg;--duration:24s;--delay:-8.22s;--drift:-24px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:7%;--w:16px;--rot:259deg;--duration:12s;--delay:-9.59s;--drift:34px;--opacity:0.85"></i>
+<i class="golden-petal" style="--x:36%;--w:7px;--rot:296deg;--duration:14s;--delay:-10.96s;--drift:-44px;--opacity:0.55"></i>
+<i class="golden-petal" style="--x:65%;--w:10px;--rot:333deg;--duration:16s;--delay:-12.330000000000002s;--drift:54px;--opacity:0.65"></i>
+<i class="golden-petal" style="--x:94%;--w:13px;--rot:370deg;--duration:18s;--delay:-13.700000000000001s;--drift:-14px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:23%;--w:16px;--rot:407deg;--duration:20s;--delay:-15.07s;--drift:24px;--opacity:0.85"></i>
+<i class="golden-petal" style="--x:52%;--w:7px;--rot:444deg;--duration:22s;--delay:-16.44s;--drift:-34px;--opacity:0.55"></i>
+<i class="golden-petal" style="--x:81%;--w:10px;--rot:481deg;--duration:24s;--delay:-0.8100000000000023s;--drift:44px;--opacity:0.65"></i>
+<i class="golden-petal" style="--x:10%;--w:13px;--rot:518deg;--duration:12s;--delay:-2.1799999999999997s;--drift:-54px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:39%;--w:16px;--rot:555deg;--duration:14s;--delay:-3.5500000000000007s;--drift:14px;--opacity:0.85"></i>
+<i class="golden-petal" style="--x:68%;--w:7px;--rot:592deg;--duration:16s;--delay:-4.920000000000002s;--drift:-24px;--opacity:0.55"></i>
+<i class="golden-petal" style="--x:97%;--w:10px;--rot:629deg;--duration:18s;--delay:-6.290000000000003s;--drift:34px;--opacity:0.65"></i>
+<i class="rose-petal" style="--x:13%;--w:9px;--rot:19deg;--duration:13s;--delay:-0.8s;--drift:-14px;--opacity:0.62"></i>
+<i class="rose-petal" style="--x:42%;--w:12px;--rot:56deg;--duration:15s;--delay:-2.17s;--drift:24px;--opacity:0.72"></i>
+<i class="rose-petal" style="--x:71%;--w:15px;--rot:93deg;--duration:17s;--delay:-3.54s;--drift:-34px;--opacity:0.82"></i>
+<i class="rose-petal" style="--x:0%;--w:18px;--rot:130deg;--duration:19s;--delay:-4.91s;--drift:44px;--opacity:0.62"></i>
+<i class="rose-petal" style="--x:29%;--w:9px;--rot:167deg;--duration:21s;--delay:-6.28s;--drift:-54px;--opacity:0.72"></i>
+<i class="rose-petal" style="--x:58%;--w:12px;--rot:204deg;--duration:23s;--delay:-7.65s;--drift:14px;--opacity:0.82"></i>
+<i class="rose-petal" style="--x:87%;--w:15px;--rot:241deg;--duration:13s;--delay:-9.020000000000001s;--drift:-24px;--opacity:0.62"></i>
+<i class="rose-petal" style="--x:16%;--w:18px;--rot:278deg;--duration:15s;--delay:-10.39s;--drift:34px;--opacity:0.72"></i>
+<i class="rose-petal" style="--x:45%;--w:9px;--rot:315deg;--duration:17s;--delay:-11.760000000000002s;--drift:-44px;--opacity:0.82"></i>
+<i class="rose-petal" style="--x:74%;--w:12px;--rot:352deg;--duration:19s;--delay:-13.130000000000003s;--drift:54px;--opacity:0.62"></i>
+<i class="rose-petal" style="--x:3%;--w:15px;--rot:389deg;--duration:21s;--delay:-14.500000000000002s;--drift:-14px;--opacity:0.72"></i>
+<i class="rose-petal" style="--x:32%;--w:18px;--rot:426deg;--duration:23s;--delay:-15.870000000000001s;--drift:24px;--opacity:0.82"></i>
+<i class="rose-petal" style="--x:61%;--w:9px;--rot:463deg;--duration:13s;--delay:-0.240000000000002s;--drift:-34px;--opacity:0.62"></i>
+<i class="rose-petal" style="--x:90%;--w:12px;--rot:500deg;--duration:15s;--delay:-1.610000000000003s;--drift:44px;--opacity:0.72"></i>
+<i class="rose-petal" style="--x:19%;--w:15px;--rot:537deg;--duration:17s;--delay:-2.9800000000000004s;--drift:-54px;--opacity:0.82"></i>
+<i class="rose-petal" style="--x:48%;--w:18px;--rot:574deg;--duration:19s;--delay:-4.350000000000001s;--drift:14px;--opacity:0.62"></i>
+<i class="rose-petal" style="--x:77%;--w:9px;--rot:611deg;--duration:21s;--delay:-5.720000000000002s;--drift:-24px;--opacity:0.72"></i>
+<i class="rose-petal" style="--x:6%;--w:12px;--rot:648deg;--duration:23s;--delay:-7.090000000000003s;--drift:34px;--opacity:0.82"></i>
 </div>
+
+
+
+<section class="intro" id="home">
 <div class="stars"></div><div class="moon"></div><div class="ambient" aria-hidden="true"></div><div class="garden-canopy" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="fairy-lights" aria-hidden="true"></div><div class="garden-horizon" aria-hidden="true"></div><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="butterfly b1">✿</i><i class="butterfly b2">✧</i>
 <div class="intro-copy"><div class="eyebrow">A garden of love · A lifetime together</div><h1 class="names">Dr. Preet<span>&</span>Dr. Dhwani</h1><div class="intro-date">16 · FEBRUARY · 2027</div>
 <div class="wedding-countdown" aria-label="Countdown to the wedding">
@@ -634,5 +659,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   intro.addEventListener('pointermove',e=>{const r=intro.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ambient.style.transform='translate3d('+x*18+'px,'+y*14+'px,0) scale(1.05)'});
   intro.addEventListener('pointerleave',()=>ambient.style.transform='');
  }
+}
+
+/* Reduce the petal shower after visitors leave the opening scene. */
+const petalIntro=document.querySelector('.intro');
+if(petalIntro&&'IntersectionObserver' in window){
+ const petalObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>document.body.classList.toggle('calm-petals',!entry.isIntersecting));
+ },{threshold:0.08});
+ petalObserver.observe(petalIntro);
 }
 </script></body></html>
