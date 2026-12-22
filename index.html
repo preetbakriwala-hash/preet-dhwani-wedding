@@ -475,39 +475,24 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 const musicButton=document.getElementById('music');
 const weddingAudio=new Audio('./wedding-music.mp3');
 weddingAudio.loop=true;
-let musicAnalysisFrame=0;
-let memoriesObserver=null,memoriesInView=false,revealedMemoryCount=0;
+let revealedMemoryCount=0;
 const memoryCueTimes=[84,148,184];
-function prepareMusicAnalysis(){
- watchMusicForMemoryMoments();
-}
-function watchMusicForMemoryMoments(){
- if(musicAnalysisFrame)return;
- const photos=[...document.querySelectorAll('.memories .memory-photo')];
- const gallery=document.querySelector('.memories');
- if(!gallery||!photos.length)return;
- memoriesObserver=new IntersectionObserver(entries=>{
-  memoriesInView=entries.some(entry=>entry.isIntersecting);
-  syncMemoryPhotos(photos);
- },{threshold:.28});
- memoriesObserver.observe(gallery);
- const detect=()=>{
-  musicAnalysisFrame=requestAnimationFrame(detect);
-  if(!memoriesInView||weddingAudio.paused)return;
-  syncMemoryPhotos(photos);
- };
- detect();
-}
-function syncMemoryPhotos(photos){
- while(revealedMemoryCount<photos.length&&weddingAudio.currentTime>=memoryCueTimes[revealedMemoryCount]){
-  revealNextMemory(photos);
+const memoryPhotos=[...document.querySelectorAll('.memories .memory-photo')];
+function syncMemoryPhotos(){
+ while(revealedMemoryCount<memoryPhotos.length&&weddingAudio.currentTime>=memoryCueTimes[revealedMemoryCount]){
+  memoryPhotos[revealedMemoryCount].classList.add('music-photo-revealed');
+  revealedMemoryCount++;
  }
 }
-function revealNextMemory(photos){
- if(revealedMemoryCount>=photos.length)return;
- photos[revealedMemoryCount].classList.add('music-photo-revealed');
- revealedMemoryCount++;
+function resetMemoryPhotos(){
+ revealedMemoryCount=0;
+ memoryPhotos.forEach(photo=>photo.classList.remove('music-photo-revealed'));
 }
+weddingAudio.addEventListener('timeupdate',syncMemoryPhotos);
+weddingAudio.addEventListener('seeked',syncMemoryPhotos);
+weddingAudio.addEventListener('play',syncMemoryPhotos);
+weddingAudio.addEventListener('ended',resetMemoryPhotos);
+function prepareMusicAnalysis(){}
 weddingAudio.preload='auto';
 musicButton.title='Play wedding music';
 musicButton.setAttribute('aria-label','Play wedding music');
