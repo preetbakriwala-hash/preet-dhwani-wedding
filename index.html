@@ -439,9 +439,9 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 @keyframes petalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(var(--rot))}8%{opacity:var(--opacity)}45%{transform:translate3d(var(--drift),48vh,0) rotate(calc(var(--rot) + 170deg))}92%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-0.55),112vh,0) rotate(calc(var(--rot) + 390deg))}}
 /* Once the opening scene has passed, keep only a sparse, slow drift. */
 body.calm-petals .golden-petal,body.calm-petals .rose-petal{animation-duration:calc(var(--duration)*1.55);opacity:0}
-body.calm-petals .golden-petal:nth-of-type(n+9),body.calm-petals .rose-petal:nth-of-type(n+9){display:none}
+body.calm-petals .golden-petal:nth-child(n+9):nth-child(-n+18),body.calm-petals .rose-petal:nth-child(n+27){display:none}
 body.calm-petals .golden-petal,body.calm-petals .rose-petal{--opacity:.22}
-@media(max-width:700px){.golden-petal-layer{opacity:.9}.golden-petal,.rose-petal{box-shadow:none;will-change:transform,opacity}body.calm-petals .golden-petal:nth-of-type(n+5),body.calm-petals .rose-petal:nth-of-type(n+5){display:none}}
+@media(max-width:700px){.golden-petal-layer{opacity:.9}.golden-petal,.rose-petal{box-shadow:none;will-change:transform,opacity}body.calm-petals .golden-petal:nth-child(n+5):nth-child(-n+18),body.calm-petals .rose-petal:nth-child(n+23){display:none}}
 @media(prefers-reduced-motion:reduce){.golden-petal-layer{display:none}}
 
 /* Premium polish pass: preserve the existing palette, layout and content. */
