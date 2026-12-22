@@ -475,10 +475,19 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
  .section-inner.reveal,.memories .film-frame,.memories .film-frame img{animation:none!important;transition:none!important;transform:none!important}
  .section-inner.reveal:not(.visible){opacity:1!important}
 }
+
+/* Keep the golden petal shower visible over the intro garden, behind the text. */
+.intro>.golden-petal-layer{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none;contain:layout paint}
+.intro>.golden-petal-layer .golden-petal{z-index:6}
+.intro .intro-copy{position:relative;z-index:8}
+.intro .celebrate-enter{z-index:9}
+.intro .cinematic-wash{z-index:10;pointer-events:none}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
-<div class="golden-petal-layer" aria-hidden="true">
+
+
+<section class="intro" id="home"><div class="golden-petal-layer" aria-hidden="true">
 <i class="golden-petal" style="--x:4%;--w:7px;--rot:0deg;--duration:15s;--delay:-0s;--drift:-18px;--opacity:0.42"></i>
 <i class="golden-petal" style="--x:41%;--w:10px;--rot:31deg;--duration:17s;--delay:-2.7s;--drift:29px;--opacity:0.53"></i>
 <i class="golden-petal" style="--x:78%;--w:13px;--rot:62deg;--duration:19s;--delay:-5.4s;--drift:-40px;--opacity:0.64"></i>
@@ -498,8 +507,7 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 <i class="golden-petal" style="--x:96%;--w:7px;--rot:496deg;--duration:19s;--delay:-20.200000000000003s;--drift:-29px;--opacity:0.42"></i>
 <i class="golden-petal" style="--x:33%;--w:10px;--rot:527deg;--duration:21s;--delay:-22.900000000000006s;--drift:40px;--opacity:0.53"></i>
 </div>
-
-<section class="intro" id="home"><div class="stars"></div><div class="moon"></div><div class="ambient" aria-hidden="true"></div><div class="garden-canopy" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="fairy-lights" aria-hidden="true"></div><div class="garden-horizon" aria-hidden="true"></div><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="butterfly b1">✿</i><i class="butterfly b2">✧</i>
+<div class="stars"></div><div class="moon"></div><div class="ambient" aria-hidden="true"></div><div class="garden-canopy" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="fairy-lights" aria-hidden="true"></div><div class="garden-horizon" aria-hidden="true"></div><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="butterfly b1">✿</i><i class="butterfly b2">✧</i>
 <div class="intro-copy"><div class="eyebrow">A garden of love · A lifetime together</div><h1 class="names">Dr. Preet<span>&</span>Dr. Dhwani</h1><div class="intro-date">16 · FEBRUARY · 2027</div>
 <div class="wedding-countdown" aria-label="Countdown to the wedding">
   <div class="countdown-unit"><strong id="count-days">---</strong><span>DAYS</span></div>
