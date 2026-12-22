@@ -431,6 +431,15 @@ function enterWeddingPage(){
 revealButton.addEventListener('click',()=>{
  if(!ceremonyReady){
   if(intro.classList.contains('ceremony-reveal'))return;
+  // Start the soundtrack directly from the user's reveal-button gesture.
+  weddingAudio.play().then(()=>{
+   musicButton.textContent='♪';
+   musicButton.title='Pause wedding music';
+   musicButton.setAttribute('aria-label','Pause wedding music');
+  }).catch(()=>{
+   musicButton.textContent='♫';
+   musicButton.title='Tap to play wedding music';
+  });
   intro.classList.add('ceremony-reveal');
   revealButton.disabled=true;
   window.setTimeout(()=>{
