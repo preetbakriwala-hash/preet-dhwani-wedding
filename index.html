@@ -570,6 +570,9 @@ body.petal-paused .golden-petal,body.petal-paused .rose-petal{animation-play-sta
   .memories .memory-filmstrip{scroll-behavior:auto}
   .memories .film-frame{animation:none!important}
 }
+
+/* Keep the opening scene as a true first screen until the invitation is entered. */
+body.intro-locked{position:fixed;top:var(--intro-lock-top,0px);left:0;right:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
@@ -643,11 +646,19 @@ updateWeddingCountdown();setInterval(updateWeddingCountdown,1000);
 const intro=document.querySelector('.intro');
 const revealButton=document.getElementById('celebrateEnter');
 let ceremonyReady=false;
+// Lock the document on the opening scene; scrolling is released only by the enter action.
+const introLockY=window.scrollY||0;
+document.body.style.setProperty('--intro-lock-top',(-introLockY)+'px');
+document.body.classList.add('intro-locked');
 function enterWeddingPage(){
+ if(!document.body.classList.contains('intro-locked'))return;
+ document.body.classList.remove('intro-locked');
+ document.body.style.removeProperty('--intro-lock-top');
+ window.scrollTo(0,introLockY);
  const first=document.querySelector('.welcome-intro');
  first.classList.add('reveal-arrival');
  first.querySelector('.section-inner').classList.add('visible');
- first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ requestAnimationFrame(()=>first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 }
 revealButton.addEventListener('click',()=>{
  if(!ceremonyReady){
