@@ -219,6 +219,31 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 .countdown-unit strong{font:clamp(21px,4vw,32px) Georgia,serif;color:#fff0d1;font-weight:400;font-variant-numeric:tabular-nums}
 .countdown-unit span{font:8px Arial,sans-serif;letter-spacing:.16em;color:#f1d9ad}
 @media(max-width:420px){.wedding-countdown{gap:9px;padding:11px 12px}.countdown-unit{min-width:39px}.countdown-unit span{font-size:7px}}
+
+/* Dramatic moonlit-to-celebration reveal */
+.celebrate-enter{position:absolute;z-index:8;bottom:max(30px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:15px;padding:16px 24px;border:1px solid rgba(247,221,166,.65);border-radius:3px;color:#fff0d1;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,.045));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 14px 45px #0007,inset 0 1px #fff8;font:10px Arial,sans-serif;letter-spacing:.22em;cursor:pointer;overflow:hidden;transition:background .35s,box-shadow .35s,letter-spacing .35s}
+.celebrate-enter:before{content:"";position:absolute;inset:0;transform:translateX(-110%);background:linear-gradient(100deg,transparent,#fff5c855,transparent);animation:buttonGleam 3s 1s ease-in-out infinite}
+.celebrate-enter span,.celebrate-enter b{position:relative}.celebrate-enter b{font-size:18px;color:#f4d99c;animation:buttonStar 1.6s ease-in-out infinite}
+@keyframes buttonGleam{55%,100%{transform:translateX(110%)}}@keyframes buttonStar{50%{transform:rotate(90deg) scale(1.25)}}
+.celebrate-enter:focus-visible{outline:2px solid #fff0c8;outline-offset:5px}
+.cinematic-wash{position:absolute;z-index:7;inset:-20%;pointer-events:none;opacity:0;transform:scale(.15) rotate(-12deg);background:radial-gradient(ellipse at center,#fff8d9 0%,#f7d99b 13%,rgba(244,195,112,.75) 27%,rgba(209,146,87,.22) 48%,transparent 70%);filter:blur(18px)}
+.intro.ceremony-reveal .cinematic-wash{animation:ceremonyFlash 1.65s cubic-bezier(.2,.7,.2,1) forwards}
+.intro.ceremony-reveal .moon{animation:moonCurtain 1.45s ease-in forwards}
+.intro.ceremony-reveal .intro-copy{animation:heroLift .95s ease-in forwards}
+.intro.ceremony-reveal .celebrate-enter{opacity:0;transition:opacity .25s}
+.intro.ceremony-reveal .stars{animation:starsFade .8s ease-out forwards}
+.intro.ceremony-reveal .palace{animation:palaceExpand 1.6s cubic-bezier(.2,.8,.2,1) forwards}
+.intro.ceremony-reveal .lantern{animation:lanternBurst 1.4s ease-out forwards}
+@keyframes ceremonyFlash{0%{opacity:0;transform:scale(.15) rotate(-12deg)}38%{opacity:1}100%{opacity:0;transform:scale(2.7) rotate(8deg)}}
+@keyframes moonCurtain{to{opacity:.12;transform:scale(2.2);filter:blur(10px)}}
+@keyframes heroLift{to{opacity:0;transform:translateY(-65px) scale(1.08);filter:blur(12px)}}
+@keyframes starsFade{to{opacity:.08}}
+@keyframes palaceExpand{to{transform:perspective(900px) rotateX(0) scale(1.13);filter:brightness(1.45) drop-shadow(0 0 45px #f5d28a88)}}
+@keyframes lanternBurst{to{filter:brightness(1.8) drop-shadow(0 0 25px #ffdb8d);transform:translateY(-20px) scale(1.3)}}
+.section-inner.reveal.visible{animation:sectionBloom .95s cubic-bezier(.2,.75,.2,1) both}
+.section.reveal-arrival .section-inner{animation:grandArrival 1.25s cubic-bezier(.16,.8,.2,1) both}
+@keyframes grandArrival{from{opacity:0;transform:translateY(90px) scale(.88) rotateX(12deg);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.celebrate-enter:before,.celebrate-enter b{animation:none}.intro.ceremony-reveal .cinematic-wash,.intro.ceremony-reveal .moon,.intro.ceremony-reveal .intro-copy,.intro.ceremony-reveal .stars,.intro.ceremony-reveal .palace,.intro.ceremony-reveal .lantern{animation:none;opacity:1;transform:none}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
@@ -230,7 +255,7 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
   <div class="countdown-unit"><strong id="count-minutes">--</strong><span>MINUTES</span></div>
   <div class="countdown-unit"><strong id="count-seconds">--</strong><span>SECONDS</span></div>
 </div></div>
-<div class="swipe-cue" aria-hidden="true">SWIPE UP <span>⌃</span></div></section>
+<button class="celebrate-enter" id="celebrateEnter" type="button"><span>UNVEIL THE CELEBRATION</span><b>✦</b></button><div class="cinematic-wash" aria-hidden="true"></div></section>
 <section class="section paper welcome-intro"><div class="section-inner reveal"><div class="kicker">A gracious welcome from the hosts</div><div class="ornament">❧</div><h2>Welcome,<br>with love</h2><p>With immense joy and heartfelt gratitude, we, <strong>Pranay Bakriwala and Deepa Bakriwala</strong>, warmly welcome you to celebrate the wedding of our beloved Preet and Dhwani.</p><p>As two families come together and a beautiful new chapter begins, your presence and blessings would make this celebration truly meaningful to us.</p><p>We look forward to sharing this special occasion with you.</p><div class="ornament">✧</div><p class="parents-signature"><strong>Pranay Bakriwala &amp; Deepa Bakriwala</strong></p></div></section>
 <button class="music" id="music" aria-label="Toggle music">♫</button>
 <section class="section teal"><div class="section-inner reveal"><div class="kicker">With the blessings of our families</div><div class="seal">ॐ</div><h2>Where our<br>forever begins</h2><p>Two hearts, two families, and one beautiful beginning. With joy in our hearts, we invite you to be part of our wedding celebration.</p><div class="ornament">✧ ❧ ✧</div><p>Hosted with love by<br><strong>Pranay Bakriwala & Deepa Bakriwala</strong></p><div class="pool-art"><div class="arch"></div></div></div></section>
@@ -260,7 +285,16 @@ function updateWeddingCountdown(){
 }
 updateWeddingCountdown();setInterval(updateWeddingCountdown,1000);
 
-let startY=0;const intro=document.querySelector('.intro');intro.addEventListener('touchstart',e=>startY=e.touches[0].clientY,{passive:true});intro.addEventListener('touchend',e=>{if(startY-e.changedTouches[0].clientY>45)document.querySelector('.welcome-intro').scrollIntoView({behavior:'smooth'})},{passive:true});
+const intro=document.querySelector('.intro');
+document.getElementById('celebrateEnter').addEventListener('click',()=>{
+ if(intro.classList.contains('ceremony-reveal'))return;
+ intro.classList.add('ceremony-reveal');
+ window.setTimeout(()=>{
+  const first=document.querySelector('.welcome-intro');
+  first.classList.add('reveal-arrival');
+  first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ },1150);
+});
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal,.footer-reveal').forEach(el=>obs.observe(el));
 // Motion is intentionally subtle on touch devices; desktop gets a slow cinematic parallax.
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('.section-inner').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1100px) rotateY(${x*2.2}deg) rotateX(${-y*2}deg) translateY(-2px)`});card.addEventListener('pointerleave',()=>card.style.transform='')})}
