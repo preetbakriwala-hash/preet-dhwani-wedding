@@ -21,8 +21,6 @@
 @keyframes nameFloat{50%{transform:translateY(-8px)}}
 .names span{font-size:.24em;letter-spacing:.5em;color:#f4d99c;margin:17px 0}
 .eyebrow,.intro-date{color:#f7dfaa;text-shadow:0 2px 12px #00131d}
-.enter{z-index:5;bottom:max(25px,env(safe-area-inset-bottom));padding:15px 26px;border-color:#f4d99c99;background:linear-gradient(135deg,#ffffff20,#ffffff08);box-shadow:0 10px 35px #00131d55,inset 0 1px #ffffff44;transition:transform .3s,background .3s;animation:enterGlow 2.5s ease-in-out infinite}
-.enter:hover{transform:translateX(-50%) translateY(-4px);background:#ffffff20}
 @keyframes enterGlow{50%{box-shadow:0 10px 45px #e6b96b44,inset 0 1px #ffffff66}}
 .lantern{z-index:2;width:31px;height:46px;border:1px solid #ffc76b88;border-radius:48% 48% 40% 40%;background:radial-gradient(ellipse at 50% 30%,#ffe8a4 0,#ffae45 28%,#c94c1d 78%);box-shadow:0 0 18px 6px #ff9d3d55,0 0 55px 8px #f78b3444,inset 0 0 8px #fff0b5;animation:float 11s ease-in-out infinite}
 .lantern:before{content:"";position:absolute;left:5px;right:5px;top:7px;height:1px;background:#ffe5a3aa;box-shadow:0 7px #ffe5a355,0 14px #ffe5a344}
@@ -57,7 +55,7 @@ body:after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opaci
 .intro-copy{transform-style:preserve-3d}
 .intro-copy:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(760px,94vw);height:290px;transform:translate(-50%,-46%);border-radius:50%;background:radial-gradient(ellipse,rgba(12,66,79,.32),rgba(9,54,68,.10) 55%,transparent 75%);filter:blur(18px);pointer-events:none}
 .eyebrow,.intro-date{backdrop-filter:blur(4px)}
-.enter{border:1px solid rgba(235,255,250,.48);background:linear-gradient(135deg,rgba(231,255,251,.22),rgba(172,230,226,.055));backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:inset 0 1px rgba(255,255,255,.48),inset 0 -1px rgba(255,255,255,.08),0 18px 55px rgba(0,15,25,.34)}
+
 .section{overflow:hidden}
 .section:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background:linear-gradient(115deg,transparent 10%,rgba(255,255,255,.13) 34%,transparent 47%);transform:translateX(-110%);animation:sectionSheen 13s ease-in-out infinite}
 @keyframes sectionSheen{0%,65%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
@@ -137,7 +135,7 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 .names{font-size:clamp(46px,8vw,92px);line-height:.98;letter-spacing:-.045em;font-weight:400;text-shadow:0 6px 26px rgba(4,24,30,.35);animation:none}
 .names span{font-size:.23em;letter-spacing:.55em;color:#e9d6bb}
 .intro-date{font:10px Arial,sans-serif;letter-spacing:.34em;color:#f4eadb}
-.enter{font-size:10px;letter-spacing:.2em;text-transform:uppercase;min-width:190px;padding:13px 24px;border-radius:99px}
+
 .section{min-height:82vh;padding:clamp(76px,10vw,126px) 22px}
 .section-inner{width:min(790px,100%);padding:clamp(28px,5vw,58px);border-radius:28px;border:1px solid var(--glass-line);background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.065) 48%,rgba(255,255,255,.11));backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);box-shadow:0 28px 85px rgba(9,29,32,.17),inset 0 1px rgba(255,255,255,.5),inset 0 -1px rgba(255,255,255,.10)}
 .section h2{font-size:clamp(42px,6.6vw,70px);letter-spacing:-.035em;line-height:.98;margin:22px 0 24px}
@@ -188,27 +186,14 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 .welcome-intro .ornament{color:#b69b70}
 
 /* A gentle passage into the garden */
-.garden-entry-arch{position:absolute;z-index:2;inset:0;pointer-events:none;overflow:hidden}
-.garden-entry-arch:before{content:"";position:absolute;left:50%;top:12%;width:min(72vw,650px);height:78%;transform:translateX(-50%);border:1px solid rgba(239,226,194,.38);border-bottom:0;border-radius:48% 48% 0 0;background:linear-gradient(180deg,rgba(239,248,229,.045),transparent 70%);box-shadow:inset 0 0 45px rgba(231,245,218,.06),0 0 60px rgba(227,222,185,.08)}
-.gate{position:absolute;z-index:3;top:23%;bottom:5%;width:clamp(68px,15vw,170px);border:1px solid rgba(235,226,199,.42);background:linear-gradient(110deg,rgba(228,242,222,.16),rgba(255,255,255,.035) 48%,rgba(13,47,48,.22));backdrop-filter:blur(7px) saturate(125%);-webkit-backdrop-filter:blur(7px) saturate(125%);box-shadow:inset 0 0 0 7px rgba(255,255,255,.035),inset 0 1px rgba(255,255,255,.4),0 15px 45px rgba(4,26,29,.15);transition:transform 1.8s cubic-bezier(.18,.72,.18,1),opacity 1.3s}
-.gate:before,.gate:after{content:"";position:absolute;top:8%;bottom:8%;width:1px;background:linear-gradient(transparent,rgba(242,226,190,.38),transparent)}
-.gate:before{left:28%}.gate:after{right:28%}
-.gate-left{left:calc(50% - min(36vw,325px));border-radius:85% 12px 0 0;transform-origin:left center}
-.gate-right{right:calc(50% - min(36vw,325px));border-radius:12px 85% 0 0;transform-origin:right center}
-.garden-path{position:absolute;bottom:-4%;left:50%;width:min(45vw,420px);height:39%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(223,215,180,.03),rgba(220,215,185,.18));clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(3px);opacity:.75}
-.garden-entered .gate-left{transform:perspective(900px) rotateY(-105deg);opacity:.25}
-.garden-entered .gate-right{transform:perspective(900px) rotateY(105deg);opacity:.25}
-.garden-entered .intro-copy{opacity:.35;transition:opacity .7s}
-.enter{letter-spacing:.2em;text-transform:uppercase}
-.enter b{font-size:18px;animation:nudge 1.8s ease-in-out infinite}
-@media(max-width:560px){.garden-entry-arch:before{top:18%;width:86vw;height:68%}.gate{top:28%;bottom:8%;width:18vw}.gate-left{left:7vw}.gate-right{right:7vw}.garden-path{width:62vw;height:32%}}
-@media(prefers-reduced-motion:reduce){.gate{transition:none}.garden-entered .gate-left,.garden-entered .gate-right{transform:none}}
+.swipe-cue{position:absolute;z-index:5;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:#f7edcf;letter-spacing:.24em;font:10px Arial,sans-serif;text-shadow:0 2px 12px #00131d;animation:swipeHint 1.8s ease-in-out infinite}.swipe-cue span{font:24px Georgia,serif;line-height:1}@keyframes swipeHint{0%,100%{opacity:.65;translate:0 0}50%{opacity:1;translate:0 -7px}}
+@media(prefers-reduced-motion:reduce){.swipe-cue{animation:none}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
-<section class="intro" id="home"><div class="stars"></div><div class="moon"></div><div class="ambient" aria-hidden="true"></div><div class="garden-entry-arch" aria-hidden="true"><span class="gate gate-left"></span><span class="gate gate-right"></span><span class="garden-path"></span></div><div class="garden-canopy" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="fairy-lights" aria-hidden="true"></div><div class="garden-horizon" aria-hidden="true"></div><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="butterfly b1">✿</i><i class="butterfly b2">✧</i>
+<section class="intro" id="home"><div class="stars"></div><div class="moon"></div><div class="ambient" aria-hidden="true"></div><div class="garden-canopy" aria-hidden="true"><span></span><span></span><span></span><span></span></div><div class="fairy-lights" aria-hidden="true"></div><div class="garden-horizon" aria-hidden="true"></div><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="butterfly b1">✿</i><i class="butterfly b2">✧</i>
 <div class="intro-copy"><div class="eyebrow">A garden of love · A lifetime together</div><h1 class="names">Dr. Preet<span>&</span>Dr. Dhwani</h1><div class="intro-date">16 · FEBRUARY · 2026</div></div>
-<button class="enter" id="enter">Enter the garden <b>⌄</b></button></section>
+<div class="swipe-cue" aria-hidden="true">SWIPE UP <span>⌃</span></div></section>
 <section class="section paper welcome-intro"><div class="section-inner reveal"><div class="kicker">A gracious welcome from the hosts</div><div class="ornament">❧</div><h2>Welcome,<br>with love</h2><p>With immense joy and heartfelt gratitude, we, <strong>Pranay Bakriwala and Deepa Bakriwala</strong>, warmly welcome you to celebrate the wedding of our beloved Preet and Dhwani.</p><p>As two families come together and a beautiful new chapter begins, your presence and blessings would make this celebration truly meaningful to us.</p><p>We look forward to sharing this special occasion with you.</p><div class="ornament">✧</div><p class="parents-signature"><strong>Pranay Bakriwala &amp; Deepa Bakriwala</strong></p></div></section>
 <button class="music" id="music" aria-label="Toggle music">♫</button>
 <section class="section teal"><div class="section-inner reveal"><div class="kicker">With the blessings of our families</div><div class="seal">ॐ</div><h2>Where our<br>forever begins</h2><p>Two hearts, two families, and one beautiful beginning. With joy in our hearts, we invite you to be part of our wedding celebration.</p><div class="ornament">✧ ❧ ✧</div><p>Hosted with love by<br><strong>Pranay Bakriwala & Deepa Bakriwala</strong></p><div class="pool-art"><div class="arch"></div></div></div></section>
@@ -223,7 +208,7 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 <section class="section paper"><div class="section-inner reveal"><div class="kicker">With love, from our families</div><h2>Meet the<br>families</h2><div class="ornament">❀</div><p>We look forward to celebrating this special occasion surrounded by family, friends and all those who have been part of our journey.</p><div class="details"><div class="detail"><small>GROOM'S FAMILY</small><strong>Pranay Bakriwala</strong><br><strong>Deepa Bakriwala</strong></div><div class="detail"><small>THE COUPLE</small><strong>Dr. Preet</strong><br><strong>Dr. Dhwani</strong></div></div></div></section>
 <footer class="footer"><div class="kicker">With love and gratitude</div><h2>We can't wait<br>to celebrate with you.</h2><p>DR. PREET & DR. DHWANI<br>16 FEBRUARY 2026 · SURAT</p><div class="ornament">✧</div><a class="maplink" href="#home">Back to the beginning ↑</a></footer>
 <script>
-const enter=document.getElementById('enter');const enterSection=()=>{intro.classList.add('garden-entered');document.querySelector('.welcome-intro').scrollIntoView({behavior:'smooth'});};enter.addEventListener('click',enterSection);enter.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enterSection()}});let startY=0;const intro=document.querySelector('.intro');intro.addEventListener('touchstart',e=>startY=e.touches[0].clientY,{passive:true});intro.addEventListener('touchend',e=>{if(startY-e.changedTouches[0].clientY>45)document.querySelector('.section').scrollIntoView({behavior:'smooth'})},{passive:true});
+let startY=0;const intro=document.querySelector('.intro');intro.addEventListener('touchstart',e=>startY=e.touches[0].clientY,{passive:true});intro.addEventListener('touchend',e=>{if(startY-e.changedTouches[0].clientY>45)document.querySelector('.welcome-intro').scrollIntoView({behavior:'smooth'})},{passive:true});
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 // Motion is intentionally subtle on touch devices; desktop gets a slow cinematic parallax.
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.querySelectorAll('.section-inner').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1100px) rotateY(${x*2.2}deg) rotateX(${-y*2}deg) translateY(-2px)`});card.addEventListener('pointerleave',()=>card.style.transform='')})}
