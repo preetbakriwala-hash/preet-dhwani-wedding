@@ -475,61 +475,33 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 const musicButton=document.getElementById('music');
 const weddingAudio=new Audio('./wedding-music.mp3');
 weddingAudio.loop=true;
-let musicAnalyser=null,musicFrequencyData=null,musicAnalysisFrame=0;
-let memoriesObserver=null,memoriesInView=false,revealedMemoryCount=0,lastMemoryCue=0,lastBrightness=0;
+let musicAnalysisFrame=0;
+let memoriesObserver=null,memoriesInView=false,revealedMemoryCount=0;
+const memoryCueTimes=[84,148,184];
 function prepareMusicAnalysis(){
- if(musicAnalyser||!window.AudioContext&&!window.webkitAudioContext)return;
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  const context=new AudioCtx();
-  const source=context.createMediaElementSource(weddingAudio);
-  musicAnalyser=context.createAnalyser();
-  musicAnalyser.fftSize=2048;
-  musicAnalyser.smoothingTimeConstant=.72;
-  musicFrequencyData=new Uint8Array(musicAnalyser.frequencyBinCount);
-  source.connect(musicAnalyser);
-  musicAnalyser.connect(context.destination);
-  context.resume();
-  watchMusicForMemoryMoments();
- }catch(error){musicAnalyser=null}
+ watchMusicForMemoryMoments();
 }
 function watchMusicForMemoryMoments(){
- if(!musicAnalyser||musicAnalysisFrame)return;
+ if(musicAnalysisFrame)return;
  const photos=[...document.querySelectorAll('.memories .memory-photo')];
  const gallery=document.querySelector('.memories');
  if(!gallery||!photos.length)return;
  memoriesObserver=new IntersectionObserver(entries=>{
   memoriesInView=entries.some(entry=>entry.isIntersecting);
-  if(memoriesInView&&revealedMemoryCount===0)lastMemoryCue=performance.now();
+  syncMemoryPhotos(photos);
  },{threshold:.28});
  memoriesObserver.observe(gallery);
  const detect=()=>{
   musicAnalysisFrame=requestAnimationFrame(detect);
-  if(!memoriesInView||weddingAudio.paused||revealedMemoryCount>=photos.length)return;
-  musicAnalyser.getByteFrequencyData(musicFrequencyData);
-  let weighted=0,total=0,energy=0;
-  for(let i=1;i<musicFrequencyData.length;i++){
-   const v=musicFrequencyData[i];
-   total+=v;
-   weighted+=v*i;
-   energy+=v*v;
-  }
-  const centroid=total?weighted/total*musicAnalyser.context.sampleRate/musicAnalyser.fftSize:0;
-  const rms=Math.sqrt(energy/musicFrequencyData.length);
-  const brightness=centroid>1900&&rms>24;
-  const now=performance.now();
-  if(brightness&&!lastBrightness&&now-lastMemoryCue>1250){
-   revealNextMemory(photos);
-   lastMemoryCue=now;
-  }
-  lastBrightness=brightness;
-  // Safety fallback: don't leave a photo hidden if the track has a quiet passage.
-  if(now-lastMemoryCue>6500){
-   revealNextMemory(photos);
-   lastMemoryCue=now;
-  }
+  if(!memoriesInView||weddingAudio.paused)return;
+  syncMemoryPhotos(photos);
  };
  detect();
+}
+function syncMemoryPhotos(photos){
+ while(revealedMemoryCount<photos.length&&weddingAudio.currentTime>=memoryCueTimes[revealedMemoryCount]){
+  revealNextMemory(photos);
+ }
 }
 function revealNextMemory(photos){
  if(revealedMemoryCount>=photos.length)return;
