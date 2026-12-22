@@ -264,6 +264,32 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 .intro.ceremony-complete .moon{opacity:.28;transform:scale(1.18);transition:opacity 1.2s,transform 1.8s}
 .celebrate-enter:disabled{pointer-events:none;opacity:0}
 @media(prefers-reduced-motion:reduce){.intro:not(.ceremony-complete) .intro-copy{opacity:0!important}.intro.ceremony-complete .intro-copy,.intro.ceremony-complete .intro-copy .eyebrow,.intro.ceremony-complete .intro-copy .names,.intro.ceremony-complete .intro-copy .intro-date,.intro.ceremony-complete .intro-copy .wedding-countdown{animation:none!important;opacity:1!important;visibility:visible;transform:none;filter:none}}
+
+/* Replace the sudden flash with a slow, warm ceremonial light sweep */
+.intro.ceremony-reveal .cinematic-wash{
+  opacity:0;
+  transform:translate3d(-48%,0,0) rotate(-14deg) scale(1.35);
+  background:linear-gradient(105deg,transparent 18%,rgba(220,166,91,.05) 34%,rgba(255,224,160,.48) 48%,rgba(255,245,211,.72) 51%,rgba(220,166,91,.22) 60%,transparent 78%);
+  filter:blur(26px);
+  animation:goldenLightSweep 2.15s cubic-bezier(.22,.68,.22,1) forwards!important;
+}
+@keyframes goldenLightSweep{
+  0%{opacity:0;transform:translate3d(-58%,0,0) rotate(-14deg) scale(1.25)}
+  24%{opacity:.58}
+  58%{opacity:.72}
+  100%{opacity:0;transform:translate3d(58%,0,0) rotate(-14deg) scale(1.4)}
+}
+.intro.ceremony-reveal .palace{animation:palaceGlowReveal 2.1s cubic-bezier(.16,.8,.2,1) forwards!important}
+@keyframes palaceGlowReveal{
+  0%{transform:perspective(900px) scale(1);filter:brightness(1)}
+  65%{transform:perspective(900px) scale(1.09);filter:brightness(1.28) drop-shadow(0 0 32px #f5d28a66)}
+  100%{transform:perspective(900px) scale(1.12);filter:brightness(1.18) drop-shadow(0 0 24px #f5d28a55)}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro.ceremony-reveal .cinematic-wash{animation:none!important;opacity:0!important}
+  .intro.ceremony-reveal .palace{animation:none!important}
+}
+
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
