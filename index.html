@@ -437,6 +437,44 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 @keyframes goldPetalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(var(--rot))}8%{opacity:var(--opacity)}45%{transform:translate3d(var(--drift),48vh,0) rotate(calc(var(--rot) + 170deg))}92%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-0.55),112vh,0) rotate(calc(var(--rot) + 390deg))}}
 @media(max-width:700px){.golden-petal-layer{opacity:.82}.golden-petal{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.golden-petal-layer{display:none}}
+
+/* Premium polish pass: preserve the existing palette, layout and content. */
+@media(hover:hover) and (pointer:fine){
+ .memories .film-frame{transform-style:preserve-3d;backface-visibility:hidden}
+ .memories .film-frame:hover{z-index:2;transform:translate3d(0,-9px,0) rotate(-.8deg) scale(1.025)!important;box-shadow:0 24px 52px rgba(22,16,10,.2)}
+ .memories .film-frame:nth-child(2):hover{transform:translate3d(0,-9px,0) rotate(.8deg) scale(1.025)!important}
+ .memories .film-frame:hover img{transform:scale(1.065) translateZ(12px)!important}
+}
+.memories .film-frame{overflow:hidden;border-radius:5px;transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .55s ease!important}
+.memories .film-frame img{will-change:transform;transform-origin:center;transition:transform .85s cubic-bezier(.2,.75,.2,1),filter .85s ease!important}
+.memories .film-frame figcaption{transition:transform .5s ease,opacity .5s ease}
+@media(hover:hover) and (pointer:fine){.memories .film-frame:hover figcaption{transform:translateY(-3px)}}
+@keyframes ambientDrift{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-9px,0) scale(1.018)}}
+.intro .ambient{animation:ambientDrift 18s ease-in-out infinite;transform-origin:center;will-change:transform}
+.intro .moon{animation:moonBreath 12s ease-in-out infinite alternate;transform-origin:center}
+@keyframes moonBreath{from{filter:brightness(.96);transform:scale(1)}to{filter:brightness(1.07);transform:scale(1.025)}}
+.garden-horizon,.garden-canopy{transform-origin:center;will-change:transform}
+.garden-horizon{animation:horizonDrift 22s ease-in-out infinite alternate}
+@keyframes horizonDrift{from{transform:translate3d(-0.35%,0,0)}to{transform:translate3d(.35%,0,0)}}
+/* Section changes feel softer without changing their existing reveal order. */
+.section-inner.reveal{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.75,.2,1);backface-visibility:hidden}
+.section-inner.reveal:not(.visible){opacity:0;transform:translate3d(0,22px,0)}
+.section-inner.reveal.visible{opacity:1;transform:translate3d(0,0,0);animation:sectionBloom .8s ease both}
+@media(max-width:700px){
+ .intro .ambient{animation-duration:26s}
+ .intro .moon{animation-duration:18s}
+ .garden-horizon{animation:none}
+ .memories .film-frame{transform:none!important;transition:transform .3s ease!important;box-shadow:0 8px 24px rgba(22,16,10,.12)}
+ .memories .film-frame:active{transform:scale(.985)!important}
+ .memories .film-frame img{will-change:auto;transition:transform .45s ease!important}
+ .golden-petal:nth-child(n+10){display:none}
+ .golden-petal{box-shadow:none;animation-duration:calc(var(--duration)*1.18)}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro .ambient,.intro .moon,.garden-horizon{animation:none!important;will-change:auto}
+ .section-inner.reveal,.memories .film-frame,.memories .film-frame img{animation:none!important;transition:none!important;transform:none!important}
+ .section-inner.reveal:not(.visible){opacity:1!important}
+}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
