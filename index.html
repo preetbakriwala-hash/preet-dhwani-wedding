@@ -429,6 +429,14 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 .memories .film-frame:hover img{transform:scale(1.055)!important;filter:saturate(1.08) brightness(1.04)!important}
 @keyframes memoryPhotoSettle{0%{opacity:.72;transform:translateY(22px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.memories .film-frame,.memories .film-frame img{animation:none!important;transition:none!important}}
+
+/* Falling golden petals — an ambient layer that preserves the existing design. */
+.golden-petal-layer{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none;contain:layout paint}
+.golden-petal{position:absolute;top:-12vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.55);border-radius:100% 0 100% 0;opacity:0;background:linear-gradient(135deg,rgba(255,244,190,.98) 0%,rgba(221,174,76,.94) 42%,rgba(153,104,31,.88) 100%);box-shadow:0 0 9px rgba(232,190,91,.22);transform:rotate(var(--rot));animation:goldPetalFall var(--duration) linear var(--delay) infinite}
+.golden-petal:after{content:"";position:absolute;left:48%;top:12%;width:1px;height:76%;background:rgba(255,248,211,.48);transform:rotate(12deg);transform-origin:top}
+@keyframes goldPetalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(var(--rot))}8%{opacity:var(--opacity)}45%{transform:translate3d(var(--drift),48vh,0) rotate(calc(var(--rot) + 170deg))}92%{opacity:var(--opacity)}100%{opacity:0;transform:translate3d(calc(var(--drift)*-0.55),112vh,0) rotate(calc(var(--rot) + 390deg))}}
+@media(max-width:700px){.golden-petal-layer{opacity:.82}.golden-petal{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.golden-petal-layer{display:none}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
@@ -547,7 +555,27 @@ weddingAudio.addEventListener('ended',()=>{
  musicButton.title='Play wedding music';
  musicButton.setAttribute('aria-label','Play wedding music');
 });
-if(matchMedia('(pointer:fine)').matches){intro.addEventListener('pointermove',e=>{const r=intro.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.querySelector('.moon').style.translate=`${x*12}px ${y*8}px`;document.querySelector('.palace').style.translate=`${x*-10}px 0`;document.querySelector('.intro-copy').style.translate=`${x*-7}px ${y*-5}px`;});intro.addEventListener('pointerleave',()=>{document.querySelector('.moon').style.translate='';document.querySelector('.palace').style.translate='';document.querySelector('.intro-copy').style.translate='';});}
+i<div class="golden-petal-layer" aria-hidden="true">
+<i class="golden-petal" style="--x:4%;--w:7px;--rot:0deg;--duration:15s;--delay:-0s;--drift:-18px;--opacity:0.42"></i>
+<i class="golden-petal" style="--x:41%;--w:10px;--rot:31deg;--duration:17s;--delay:-2.7s;--drift:29px;--opacity:0.53"></i>
+<i class="golden-petal" style="--x:78%;--w:13px;--rot:62deg;--duration:19s;--delay:-5.4s;--drift:-40px;--opacity:0.64"></i>
+<i class="golden-petal" style="--x:15%;--w:16px;--rot:93deg;--duration:21s;--delay:-8.100000000000001s;--drift:51px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:52%;--w:7px;--rot:124deg;--duration:23s;--delay:-10.8s;--drift:-62px;--opacity:0.42"></i>
+<i class="golden-petal" style="--x:89%;--w:10px;--rot:155deg;--duration:25s;--delay:-13.5s;--drift:18px;--opacity:0.53"></i>
+<i class="golden-petal" style="--x:26%;--w:13px;--rot:186deg;--duration:27s;--delay:-16.200000000000003s;--drift:-29px;--opacity:0.64"></i>
+<i class="golden-petal" style="--x:63%;--w:16px;--rot:217deg;--duration:15s;--delay:-18.900000000000002s;--drift:40px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:0%;--w:7px;--rot:248deg;--duration:17s;--delay:-21.6s;--drift:-51px;--opacity:0.42"></i>
+<i class="golden-petal" style="--x:37%;--w:10px;--rot:279deg;--duration:19s;--delay:-1.3000000000000007s;--drift:62px;--opacity:0.53"></i>
+<i class="golden-petal" style="--x:74%;--w:13px;--rot:310deg;--duration:21s;--delay:-4s;--drift:-18px;--opacity:0.64"></i>
+<i class="golden-petal" style="--x:11%;--w:16px;--rot:341deg;--duration:23s;--delay:-6.700000000000003s;--drift:29px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:48%;--w:7px;--rot:372deg;--duration:25s;--delay:-9.400000000000006s;--drift:-40px;--opacity:0.42"></i>
+<i class="golden-petal" style="--x:85%;--w:10px;--rot:403deg;--duration:27s;--delay:-12.100000000000001s;--drift:51px;--opacity:0.53"></i>
+<i class="golden-petal" style="--x:22%;--w:13px;--rot:434deg;--duration:15s;--delay:-14.800000000000004s;--drift:-62px;--opacity:0.64"></i>
+<i class="golden-petal" style="--x:59%;--w:16px;--rot:465deg;--duration:17s;--delay:-17.5s;--drift:18px;--opacity:0.75"></i>
+<i class="golden-petal" style="--x:96%;--w:7px;--rot:496deg;--duration:19s;--delay:-20.200000000000003s;--drift:-29px;--opacity:0.42"></i>
+<i class="golden-petal" style="--x:33%;--w:10px;--rot:527deg;--duration:21s;--delay:-22.900000000000006s;--drift:40px;--opacity:0.53"></i>
+</div>
+f(matchMedia('(pointer:fine)').matches){intro.addEventListener('pointermove',e=>{const r=intro.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.querySelector('.moon').style.translate=`${x*12}px ${y*8}px`;document.querySelector('.palace').style.translate=`${x*-10}px 0`;document.querySelector('.intro-copy').style.translate=`${x*-7}px ${y*-5}px`;});intro.addEventListener('pointerleave',()=>{document.querySelector('.moon').style.translate='';document.querySelector('.palace').style.translate='';document.querySelector('.intro-copy').style.translate='';});}
 
 
 /* Gentle reveal rhythm and ambient pointer movement */
