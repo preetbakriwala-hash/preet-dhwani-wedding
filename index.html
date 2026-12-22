@@ -386,6 +386,20 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
  .celebrate-enter:hover,.celebrate-enter:active{transform:none}
 }
 
+
+/* Final override: keep gallery photos hidden until their audio cue fires. */
+.memories .section-inner.reveal.visible .memory-photo:not(.music-photo-revealed){
+ opacity:0!important;
+ transform:translate3d(0,34px,0) scale(.94)!important;
+ filter:brightness(.82)!important;
+ animation:none!important;
+}
+.memories .section-inner.reveal.visible .memory-photo.music-photo-revealed{
+ opacity:1!important;
+ transform:none!important;
+ filter:brightness(1)!important;
+ animation:memoryMusicBloom 1.15s cubic-bezier(.16,1,.3,1) both!important;
+}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
