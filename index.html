@@ -387,6 +387,22 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 .memories.memory-sequence-started .memory-grid .memory-photo:nth-child(1){transition-delay:0s;}
 .memories.memory-sequence-started .memory-grid .memory-photo:nth-child(2){transition-delay:2s;}
 .memories.memory-sequence-started .memory-grid .memory-photo:nth-child(3){transition-delay:4s;}
+
+/* Our Memories — vintage cinematic filmstrip */
+.memories .section-inner{max-width:1040px}
+.memory-filmstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin:38px auto 0;text-align:left}
+.film-frame{position:relative;min-width:0;margin:0;padding:13px 13px 0;background:linear-gradient(145deg,#f8f1df,#e7ddc5);border:1px solid rgba(255,255,255,.8);border-radius:5px;box-shadow:0 18px 42px rgba(28,48,39,.2),inset 0 1px rgba(255,255,255,.9);overflow:hidden}
+.film-frame:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;z-index:2;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(56,46,31,.12) 4px);mix-blend-mode:multiply}
+.film-frame img{display:block;width:100%;height:clamp(210px,30vw,330px);object-fit:cover;filter:saturate(.82) contrast(1.03);border:1px solid rgba(46,55,42,.18);transition:filter .5s ease,transform .7s ease}
+.film-frame:hover img{filter:saturate(1.02) contrast(1.02);transform:scale(1.018)}
+.film-holes{height:9px;margin:0 0 9px;background:radial-gradient(ellipse at center,#53635a 0 3px,transparent 3.5px);background-size:23px 9px;background-repeat:repeat-x;opacity:.75}
+.film-holes.bottom{margin:10px 0 0}
+.film-frame figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 2px 13px;color:#405247}
+.film-frame figcaption span{font:8px Arial,sans-serif;letter-spacing:.18em;opacity:.65;white-space:nowrap}
+.film-frame figcaption strong{font:italic 17px Georgia,serif;font-weight:400;text-align:right}
+.film-note{margin:25px 0 0;font:8px Arial,sans-serif;letter-spacing:.32em;opacity:.62}
+@media(max-width:700px){.memory-filmstrip{display:flex;overflow-x:auto;gap:13px;margin:30px -3px 0;padding:5px 3px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.memory-filmstrip::-webkit-scrollbar{display:none}.film-frame{flex:0 0 78%;scroll-snap-align:center;padding:11px 11px 0}.film-frame img{height:clamp(270px,88vw,390px)}.film-frame figcaption{padding:12px 2px}.film-frame figcaption strong{font-size:16px}.film-note{font-size:7px;letter-spacing:.23em}}
+@media(prefers-reduced-motion:reduce){.film-frame img{transition:none}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
@@ -403,11 +419,11 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 <button class="music" id="music" aria-label="Toggle music">♫</button>
 <section class="section teal"><div class="section-inner reveal"><div class="kicker">With the blessings of our families</div><div class="seal">ॐ</div><h2>Where our<br>forever begins</h2><p>Two hearts, two families, and one beautiful beginning. With joy in our hearts, we invite you to be part of our wedding celebration.</p><div class="ornament">✧ ❧ ✧</div><p>Hosted with love by<br><strong>Mr Pranay Bakriwala & Mrs Deepa Bakriwala</strong></p><div class="pool-art"><div class="arch"></div></div></div></section>
 <section class="section pink"><div class="section-inner reveal"><div class="kicker">The wedding celebration</div><h2>Save the<br>date</h2><div class="ornament">❦</div><div class="details"><div class="detail"><small>THE DAY</small><strong>Tuesday</strong></div><div class="detail"><small>THE DATE</small><strong>16 February 2027</strong></div><div class="detail"><small>THE EVENING</small><strong>Wedding celebration</strong></div><div class="detail"><small>THE PLACE</small><strong>CB Farm, Surat</strong></div></div><p>We would be delighted to have you with us as we begin this new chapter.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat+Gujarat" target="_blank" rel="noopener">Find the venue ↗</a></div></section>
-<section class="section memories"><div class="section-inner reveal"><div class="kicker">A few chapters of our story</div><h2>Our<br>Memories</h2><p>Little moments, lasting memories — a collection of days that brought us here.</p><div class="memory-grid">
-<div class="memory-photo"><img src="images/preet-dhwani-1.jpg" alt="Dr. Preet and Dr. Dhwani together" loading="lazy"><span class="memory-caption">Together, always</span></div>
-<div class="memory-photo"><img src="images/preet-dhwani-2.jpg" alt="A cherished moment of Preet and Dhwani" loading="lazy"><span class="memory-caption">A little moment</span></div>
-<div class="memory-photo"><img src="images/preet-dhwani-3.jpg" alt="Preet and Dhwani sharing a moment together" loading="lazy"><span class="memory-caption">Our story</span></div>
-</div></div></section>
+<section class="section memories"><div class="section-inner reveal"><div class="kicker">A few chapters of our story</div><h2>Our<br>Memories</h2><p>Little moments, lasting memories — a collection of days that brought us here.</p><div class="memory-filmstrip">
+<figure class="film-frame"><div class="film-holes" aria-hidden="true"></div><img src="images/preet-dhwani-1.jpg" alt="Dr. Preet and Dr. Dhwani together" loading="lazy"><figcaption><span>FRAME 01</span><strong>Together, always</strong></figcaption><div class="film-holes bottom" aria-hidden="true"></div></figure>
+<figure class="film-frame"><div class="film-holes" aria-hidden="true"></div><img src="images/preet-dhwani-2.jpg" alt="A cherished moment of Preet and Dhwani" loading="lazy"><figcaption><span>FRAME 02</span><strong>A little moment</strong></figcaption><div class="film-holes bottom" aria-hidden="true"></div></figure>
+<figure class="film-frame"><div class="film-holes" aria-hidden="true"></div><img src="images/preet-dhwani-3.jpg" alt="Preet and Dhwani sharing a moment together" loading="lazy"><figcaption><span>FRAME 03</span><strong>Our story</strong></figcaption><div class="film-holes bottom" aria-hidden="true"></div></figure>
+</div><div class="film-note">A LOVE STORY · STILL UNFOLDING</div></div></section>
 <section class="section yellow parents-message"><div class="section-inner reveal"><div class="kicker">A few words from the hosts</div><div class="seal" aria-hidden="true">❧</div><h2>A message<br>from our hearts</h2><p>As our families come together to celebrate this beautiful new beginning, our hearts are filled with gratitude and happiness.</p><p>It would mean the world to us to have you by our side, sharing your blessings, warmth and good wishes with Preet and Dhwani. Your presence will make this occasion all the more special and memorable.</p><p>With love and warm regards,</p><div class="ornament">✧</div><p class="parents-signature"><strong>Mr Pranay Bakriwala &amp; Mrs Deepa Bakriwala</strong></p></div></section>
 <section class="section paper"><div class="section-inner reveal"><div class="kicker">With love, from our families</div><h2>Meet the<br>families</h2><div class="ornament">❀</div><p>We look forward to celebrating this special occasion surrounded by family, friends and all those who have been part of our journey.</p><div class="details"><div class="detail"><small>GROOM’S FAMILY</small><strong>Mr Pranay Bakriwala</strong><br><strong>Mrs Deepa Bakriwala</strong></div><div class="detail"><small>BRIDE’S FAMILY</small><strong>Mr Nilesh Tailor</strong><br><strong>Mrs Hetal Tailor</strong></div></div></div></section>
 <footer class="footer"><div class="footer-reveal"><div class="kicker">With love and gratitude</div><h2>We can't wait<br>to celebrate with you.</h2><p>DR. PREET & DR. DHWANI<br>16 FEBRUARY 2027 · SURAT</p><div class="ornament">✧</div><a class="maplink" href="#home">Back to the beginning ↑</a></div></footer>
@@ -477,32 +493,7 @@ const musicButton=document.getElementById('music');
 const weddingAudio=new Audio('./wedding-music.mp3');
 weddingAudio.loop=true;
 // Start the gallery's three-photo reveal when the visitor reaches it.
-// Trigger as soon as any part of the gallery enters the viewport.
-const memoriesSection=document.querySelector('.memories');
-let memorySequenceStarted=false;
-function startMemorySequence(){
- if(memorySequenceStarted||!memoriesSection)return;
- const rect=memoriesSection.getBoundingClientRect();
- if(rect.top<window.innerHeight*.9&&rect.bottom>0){
-  memorySequenceStarted=true;
-  memoriesSection.classList.add('memory-sequence-started');
- }
-}
-function checkMemoryEntry(){
- startMemorySequence();
-}
-window.addEventListener('scroll',checkMemoryEntry,{passive:true});
-window.addEventListener('resize',checkMemoryEntry,{passive:true});
-window.addEventListener('pageshow',checkMemoryEntry);
-if('IntersectionObserver' in window&&memoriesSection){
- const memoryEntryObserver=new IntersectionObserver(entries=>{
-  if(entries.some(entry=>entry.isIntersecting))startMemorySequence();
- },{threshold:0,rootMargin:'0px 0px 12% 0px'});
- memoryEntryObserver.observe(memoriesSection);
-}
-requestAnimationFrame(checkMemoryEntry);
-function prepareMusicAnalysis(){}
-weddingAudio.preload='auto';
+// The memories gallery is a static editorial filmstrip; no timing trigger is needed.\nfunction prepareMusicAnalysis(){}\nweddingAudio.preload='auto';
 musicButton.title='Play wedding music';
 musicButton.setAttribute('aria-label','Play wedding music');
 musicButton.addEventListener('click',async()=>{
