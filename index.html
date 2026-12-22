@@ -418,6 +418,17 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 .memories .film-frame{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;clip-path:none!important;animation:none!important}
 .memories .film-frame img{transform:none!important;filter:none!important;animation:none!important}
 .memories .film-frame:after{display:none!important}
+
+/* Subtle, dependable photo motion — never hides the images. */
+.memories .film-frame{transform-origin:50% 70%;animation:memoryPhotoSettle .9s cubic-bezier(.2,.8,.2,1) both!important;transition:transform .45s ease,box-shadow .45s ease}
+.memories .film-frame:nth-child(2){animation-delay:.16s!important}
+.memories .film-frame:nth-child(3){animation-delay:.32s!important}
+.memories .film-frame:hover{transform:translateY(-8px) rotate(-1deg) scale(1.025)!important;box-shadow:0 22px 48px rgba(22,16,10,.2)}
+.memories .film-frame:nth-child(2):hover{transform:translateY(-8px) rotate(1deg) scale(1.025)!important}
+.memories .film-frame img{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s ease!important}
+.memories .film-frame:hover img{transform:scale(1.055)!important;filter:saturate(1.08) brightness(1.04)!important}
+@keyframes memoryPhotoSettle{0%{opacity:.72;transform:translateY(22px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.memories .film-frame,.memories .film-frame img{animation:none!important;transition:none!important}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
