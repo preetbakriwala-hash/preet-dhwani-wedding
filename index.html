@@ -108,16 +108,12 @@ body:after{content:"";position:fixed;inset:0;z-index:8;pointer-events:none;opaci
 .memories{background:radial-gradient(ellipse at 15% 15%,#9ebc9a55,transparent 38%),linear-gradient(145deg,#e9e7d4,#c5d8c6 65%,#a8c2ae);color:#31484a}
 .memories .section-inner{max-width:1000px}
 .memory-grid{display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:230px 230px;gap:14px;margin:34px auto 8px;text-align:left}
-.memory-photo{position:relative;overflow:hidden;border:1px solid #ffffffb8;border-radius:18px;background:#b6c8b5;box-shadow:0 15px 35px #1d3b3428;cursor:zoom-in;padding:0;min-width:0}
+.memory-photo{position:relative;overflow:hidden;border:1px solid #ffffffb8;border-radius:18px;background:#b6c8b5;box-shadow:0 15px 35px #1d3b3428;cursor:default;padding:0;min-width:0}
 .memory-photo:first-child{grid-row:span 2}
 .memory-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
 .memory-photo:hover img{transform:scale(1.055);filter:saturate(1.08)}
 .memory-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#102d3588);pointer-events:none}
 .memory-caption{position:absolute;z-index:1;left:16px;bottom:13px;color:#fff9ed;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 2px 8px #0008}
-.photo-lightbox{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:24px;background:#061923ed;backdrop-filter:blur(16px)}
-.photo-lightbox.open{display:grid}
-.photo-lightbox img{max-width:min(94vw,1100px);max-height:86vh;object-fit:contain;border-radius:10px;box-shadow:0 25px 80px #0009}
-.photo-close{position:absolute;right:22px;top:18px;width:46px;height:46px;border:1px solid #ffffff77;border-radius:50%;background:#ffffff18;color:white;font-size:26px;cursor:pointer}
 @media(max-width:620px){.memory-grid{grid-template-columns:1fr 1fr;grid-template-rows:190px 145px;gap:9px}.memory-photo:first-child{grid-row:span 2}.memory-photo{border-radius:13px}.memory-caption{left:9px;bottom:9px;font-size:8px}.memories .section-inner{padding:22px 13px}}
 @media(prefers-reduced-motion:reduce){.memory-photo img{transition:none}}
 
@@ -307,11 +303,10 @@ body{font-family:"Cormorant Garamond",Georgia,serif;background:#152f32;color:#f6
 <section class="section teal"><div class="section-inner reveal"><div class="kicker">With the blessings of our families</div><div class="seal">ॐ</div><h2>Where our<br>forever begins</h2><p>Two hearts, two families, and one beautiful beginning. With joy in our hearts, we invite you to be part of our wedding celebration.</p><div class="ornament">✧ ❧ ✧</div><p>Hosted with love by<br><strong>Pranay Bakriwala & Deepa Bakriwala</strong></p><div class="pool-art"><div class="arch"></div></div></div></section>
 <section class="section pink"><div class="section-inner reveal"><div class="kicker">The wedding celebration</div><h2>Save the<br>date</h2><div class="ornament">❦</div><div class="details"><div class="detail"><small>THE DAY</small><strong>Tuesday</strong></div><div class="detail"><small>THE DATE</small><strong>16 February 2027</strong></div><div class="detail"><small>THE EVENING</small><strong>Wedding celebration</strong></div><div class="detail"><small>THE PLACE</small><strong>CB Farm, Surat</strong></div></div><p>We would be delighted to have you with us as we begin this new chapter.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat+Gujarat" target="_blank" rel="noopener">Find the venue ↗</a></div></section>
 <section class="section memories"><div class="section-inner reveal"><div class="kicker">A few chapters of our story</div><h2>Our<br>Memories</h2><p>Little moments, lasting memories — a collection of days that brought us here.</p><div class="memory-grid">
-<button class="memory-photo" type="button" data-full="images/preet-dhwani-1.jpg" aria-label="Enlarge first couple photograph"><img src="images/preet-dhwani-1.jpg" alt="Dr. Preet and Dr. Dhwani together" loading="lazy"><span class="memory-caption">Together, always</span></button>
-<button class="memory-photo" type="button" data-full="images/preet-dhwani-2.jpg" aria-label="Enlarge second couple photograph"><img src="images/preet-dhwani-2.jpg" alt="A cherished moment of Preet and Dhwani" loading="lazy"><span class="memory-caption">A little moment</span></button>
-<button class="memory-photo" type="button" data-full="images/preet-dhwani-3.jpg" aria-label="Enlarge third couple photograph"><img src="images/preet-dhwani-3.jpg" alt="Preet and Dhwani sharing a moment together" loading="lazy"><span class="memory-caption">Our story</span></button>
-</div><p class="hint">Tap any photograph to view it larger.</p></div></section>
-<div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged wedding photograph"><button class="photo-close" id="photoClose" type="button" aria-label="Close photograph">×</button><img id="lightboxImage" alt="Enlarged wedding memory"></div>
+<div class="memory-photo"><img src="images/preet-dhwani-1.jpg" alt="Dr. Preet and Dr. Dhwani together" loading="lazy"><span class="memory-caption">Together, always</span></div>
+<div class="memory-photo"><img src="images/preet-dhwani-2.jpg" alt="A cherished moment of Preet and Dhwani" loading="lazy"><span class="memory-caption">A little moment</span></div>
+<div class="memory-photo"><img src="images/preet-dhwani-3.jpg" alt="Preet and Dhwani sharing a moment together" loading="lazy"><span class="memory-caption">Our story</span></div>
+</div></div></section>
 <section class="section yellow parents-message"><div class="section-inner reveal"><div class="kicker">A few words from the hosts</div><div class="seal" aria-hidden="true">❧</div><h2>A message<br>from our hearts</h2><p>As our families come together to celebrate this beautiful new beginning, our hearts are filled with gratitude and happiness.</p><p>It would mean the world to us to have you by our side, sharing your blessings, warmth and good wishes with Preet and Dhwani. Your presence will make this occasion all the more special and memorable.</p><p>With love and warm regards,</p><div class="ornament">✧</div><p class="parents-signature"><strong>Pranay Bakriwala &amp; Deepa Bakriwala</strong></p></div></section>
 <section class="section paper"><div class="section-inner reveal"><div class="kicker">With love, from our families</div><h2>Meet the<br>families</h2><div class="ornament">❀</div><p>We look forward to celebrating this special occasion surrounded by family, friends and all those who have been part of our journey.</p><div class="details"><div class="detail"><small>GROOM’S FAMILY</small><strong>Mr Pranay Bakriwala</strong><br><strong>Mrs Deepa Bakriwala</strong></div><div class="detail"><small>BRIDE’S FAMILY</small><strong>Mr Nilesh Tailor</strong><br><strong>Mrs Hetal Tailor</strong></div></div></div></section>
 <footer class="footer"><div class="footer-reveal"><div class="kicker">With love and gratitude</div><h2>We can't wait<br>to celebrate with you.</h2><p>DR. PREET & DR. DHWANI<br>16 FEBRUARY 2027 · SURAT</p><div class="ornament">✧</div><a class="maplink" href="#home">Back to the beginning ↑</a></div></footer>
@@ -370,11 +365,6 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:re
 document.getElementById('music').addEventListener('click',e=>{e.currentTarget.textContent=e.currentTarget.textContent==='♫'?'♪':'♫';e.currentTarget.title='Music track not yet attached';});
 if(matchMedia('(pointer:fine)').matches){intro.addEventListener('pointermove',e=>{const r=intro.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.querySelector('.moon').style.translate=`${x*12}px ${y*8}px`;document.querySelector('.palace').style.translate=`${x*-10}px 0`;document.querySelector('.intro-copy').style.translate=`${x*-7}px ${y*-5}px`;});intro.addEventListener('pointerleave',()=>{document.querySelector('.moon').style.translate='';document.querySelector('.palace').style.translate='';document.querySelector('.intro-copy').style.translate='';});}
 
-document.querySelectorAll('.memory-photo').forEach(button=>button.addEventListener('click',()=>{const box=document.getElementById('photoLightbox');document.getElementById('lightboxImage').src=button.dataset.full;box.classList.add('open');document.getElementById('photoClose').focus()}));
-const closePhoto=()=>{const box=document.getElementById('photoLightbox');box.classList.remove('open');document.getElementById('lightboxImage').removeAttribute('src')};
-document.getElementById('photoClose').addEventListener('click',closePhoto);
-document.getElementById('photoLightbox').addEventListener('click',e=>{if(e.target.id==='photoLightbox')closePhoto()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
 
 /* Gentle reveal rhythm and ambient pointer movement */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
