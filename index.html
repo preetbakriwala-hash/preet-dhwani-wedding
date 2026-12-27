@@ -632,6 +632,34 @@ body.intro-locked{position:fixed;top:var(--intro-lock-top,0px);left:0;right:0;wi
 @media(prefers-reduced-motion:reduce){
  .intro .intro-copy,.intro .intro-copy .eyebrow,.intro .intro-copy .names,.intro .intro-copy .intro-date,.intro .intro-copy .wedding-countdown{animation:none!important}
 }
+
+/* In-page wedding itinerary */
+.events-journey{background:radial-gradient(ellipse at 50% 0,#1a6667,#0b414c 58%,#062e3b);padding-top:90px;padding-bottom:100px}
+.events-journey .section-inner{max-width:900px}
+.events-intro{font:italic 20px Georgia,serif;color:#f0dfb9;margin:0 auto 30px}
+.event-road{position:relative;max-width:690px;margin:35px auto 0;padding:4px 0}
+.event-road:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#d7b66c 0 10px,transparent 10px 20px);opacity:.65}
+.event-day{position:relative;z-index:1;width:max-content;max-width:100%;margin:32px auto 22px;padding:10px 19px;border:1px solid #e8d6a7;border-radius:30px;background:#082f3eee;color:#f7edcf;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.journey-card{position:relative;width:calc(50% - 38px);margin:18px 0;padding:22px 22px 18px;text-align:left;border:1px solid #f0d99c88;border-radius:18px;background:linear-gradient(140deg,#ffffff1c,#ffffff08);backdrop-filter:blur(16px);box-shadow:0 14px 36px #001c2b55;transition:transform .35s,border-color .35s,box-shadow .35s}
+.journey-card:nth-of-type(even){margin-left:auto}
+.journey-card:before{content:"";position:absolute;top:28px;width:13px;height:13px;border-radius:50%;background:#e8d6a7;border:4px solid #0b414c;box-shadow:0 0 0 1px #e8d6a7,0 0 18px #e8d6a788}
+.journey-card:nth-of-type(odd):before{right:-47px}.journey-card:nth-of-type(even):before{left:-47px}
+.journey-card:hover,.journey-card.open{transform:translateY(-5px);border-color:#ffe7a8;box-shadow:0 20px 45px #001c2b88,0 0 22px #e8d6a722}
+.journey-card .event-index{font:9px Arial,sans-serif;letter-spacing:.2em;color:#e8d6a7;text-transform:uppercase}
+.journey-card h3{font:400 29px/1.05 Georgia,serif;margin:9px 0;color:#fff3d2}
+.journey-card .event-time{font:10px Arial,sans-serif;letter-spacing:.15em;color:#f0d99c;text-transform:uppercase}
+.journey-card .event-address{font:12px/1.65 Arial,sans-serif;color:#e4dfd0;margin:12px 0 0}
+.journey-toggle{display:flex;align-items:center;gap:8px;margin-top:14px;border:0;background:transparent;color:#e8d6a7;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;padding:6px 0}
+.journey-toggle span{display:grid;place-items:center;width:20px;height:20px;border:1px solid #e8d6a7aa;border-radius:50%;font-size:15px;transition:transform .25s}
+.journey-card.open .journey-toggle span{transform:rotate(45deg)}
+.journey-extra{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s,opacity .3s}
+.journey-card.open .journey-extra{grid-template-rows:1fr;opacity:1}
+.journey-extra>div{overflow:hidden}
+.journey-extra p{font:italic 16px/1.5 Georgia,serif;color:#e7d9b8;margin:12px 0 4px}
+.journey-map{display:inline-block;margin-top:12px;color:#e8d6a7;text-decoration:none;border-bottom:1px solid #e8d6a788;padding-bottom:4px;font:9px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.events-footnote{font:italic 20px Georgia,serif;color:#e8d6a7;margin:36px auto 0}
+.events-quicklink{display:inline-block;margin-top:26px;color:#e8d6a7;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid #e8d6a7aa;padding-bottom:7px}
+@media(max-width:620px){.event-road{padding-left:28px}.event-road:before{left:7px}.journey-card,.journey-card:nth-of-type(even){width:100%;margin:16px 0}.journey-card:before,.journey-card:nth-of-type(odd):before,.journey-card:nth-of-type(even):before{left:-28px;right:auto}.event-day{margin:28px 0 18px;max-width:100%;font-size:9px}.journey-card h3{font-size:26px}}
 </style><!-- gallery deployment refresh 2026-12-22 -->
 </head>
 <body>
@@ -678,6 +706,24 @@ body.intro-locked{position:fixed;top:var(--intro-lock-top,0px);left:0;right:0;wi
 <button class="music" id="music" aria-label="Toggle music">♫</button>
 <section class="section teal"><div class="section-inner reveal"><div class="kicker">With the blessings of our families</div><div class="seal">ॐ</div><h2>Where our<br>forever begins</h2><p>Two hearts, two families, and one beautiful beginning. With joy in our hearts, we invite you to be part of our wedding celebration.</p><div class="ornament">✧ ❧ ✧</div><p>Hosted with love by<br><strong>Mr Pranay Bakriwala & Mrs Deepa Bakriwala</strong></p><div class="pool-art"><div class="arch"></div></div></div></section>
 <section class="section pink"><div class="section-inner reveal"><div class="kicker">The wedding celebration</div><h2>Save the<br>date</h2><div class="ornament">❦</div><div class="details"><div class="detail"><small>THE DAY</small><strong>Tuesday</strong></div><div class="detail"><small>THE DATE</small><strong>16 February 2027</strong></div><div class="detail"><small>THE EVENING</small><strong>Wedding celebration</strong></div><div class="detail"><small>THE PLACE</small><strong>CB Farm, Surat</strong></div></div><p>We would be delighted to have you with us as we begin this new chapter.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat+Gujarat" target="_blank" rel="noopener">Find the venue ↗</a><div class="wedding-diyas" aria-hidden="true"><span class="diya"><i></i></span><span class="diya"><i></i></span><span class="diya"><i></i></span></div><a class="maplink calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding%20of%20Dr.%20Preet%20%26%20Dr.%20Dhwani&amp;dates=20270216%2F20270217&amp;details=Wedding%20celebration%20at%20CB%20Farm%2C%20Surat&amp;location=CB%20Farm%2C%20Surat%2C%20Gujarat" target="_blank" rel="noopener">Add to calendar ↗</a></div></section>
+
+<section class="section events-journey" id="events">
+ <div class="section-inner reveal">
+  <div class="kicker">Two days · A lifetime of memories</div>
+  <h2>The Wedding<br>Journey</h2>
+  <p class="events-intro">Follow the little milestones that lead to our forever. Tap each moment to explore.</p>
+  <div class="event-road">
+   <div class="event-day">Monday · 15 February 2027</div>
+   <article class="journey-card"><div class="event-index">01 · First blessing</div><h3>Lord Ganesh Sthapana</h3><div class="event-time">Time to be announced</div><div class="event-address">L.P. Savani Sports Complex<br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><button class="journey-toggle" aria-expanded="false"><span>+</span> Discover this moment</button><div class="journey-extra"><div><p>The ceremonial establishment of Lord Ganesh, seeking auspicious blessings for the wedding celebrations.</p><a class="journey-map" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+   <article class="journey-card"><div class="event-index">02 · Sacred ceremony</div><h3>Graha Śānt</h3><div class="event-time">4:00 PM</div><div class="event-address">L.P. Savani Sports Complex<br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><button class="journey-toggle" aria-expanded="false"><span>+</span> Discover this moment</button><div class="journey-extra"><div><p>A traditional ceremony for peace, harmony and auspicious beginnings.</p><a class="journey-map" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+   <article class="journey-card"><div class="event-index">03 · Evening gathering</div><h3>Evening Repast</h3><div class="event-time">7:00 PM</div><div class="event-address">L.P. Savani Sports Complex<br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><button class="journey-toggle" aria-expanded="false"><span>+</span> Discover this moment</button><div class="journey-extra"><div><p>An evening to gather, share a meal and celebrate with family and friends.</p><a class="journey-map" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+   <div class="event-day">Tuesday · 16 February 2027</div>
+   <article class="journey-card"><div class="event-index">04 · The procession</div><h3>The Groom’s Procession</h3><div class="event-time">4:30 PM</div><div class="event-address">30 Bhagyalaxmi Row House<br>Behind Croma Store, Surat</div><button class="journey-toggle" aria-expanded="false"><span>+</span> Discover this moment</button><div class="journey-extra"><div><p>The celebrations continue with the groom’s joyful procession.</p><a class="journey-map" href="https://www.google.com/maps/search/?api=1&query=30+Bhagyalaxmi+Row+House+behind+Croma+Store+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+   <article class="journey-card"><div class="event-index">05 · The wedding</div><h3>The Wedding</h3><div class="event-time">Time to be announced</div><div class="event-address">CB Farm<br>Surat, Gujarat, India</div><button class="journey-toggle" aria-expanded="false"><span>+</span> Discover this moment</button><div class="journey-extra"><div><p>The most cherished moment — as Dr Preet and Dr Dhwani begin their life together.</p><a class="journey-map" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+  </div>
+  <p class="events-footnote">Every road leads to a beautiful beginning. ✧</p>
+ </div>
+</section>
 <section class="section memories"><div class="section-inner reveal"><div class="kicker">A few chapters of our story</div><h2>Our<br>Memories</h2><p>Little moments, lasting memories — a collection of days that brought us here.</p><div class="memory-filmstrip">
 <figure class="film-frame"><div class="film-holes" aria-hidden="true"></div><img src="images/preet-dhwani-1.jpg" alt="Dr. Preet and Dr. Dhwani together" loading="eager" decoding="async" fetchpriority="high"><figcaption><span>FRAME 01</span><strong>Together, always</strong></figcaption><div class="film-holes bottom" aria-hidden="true"></div></figure>
 <figure class="film-frame"><div class="film-holes" aria-hidden="true"></div><img src="images/preet-dhwani-2.jpg" alt="A cherished moment of Preet and Dhwani" loading="eager" decoding="async"><figcaption><span>FRAME 02</span><strong>A little moment</strong></figcaption><div class="film-holes bottom" aria-hidden="true"></div></figure>
@@ -812,4 +858,14 @@ if(petalIntro&&'IntersectionObserver' in window){
 }
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('petal-paused',document.hidden));
 
-</script><a href="events.html" aria-label="Wedding events and dates" style="position:fixed;z-index:25;right:18px;top:18px;padding:12px 17px;border:1px solid #d7b66c99;border-radius:28px;background:#062e3bdd;color:#f7edcf;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 24px #00151d55">Events & Dates ↗</a></body></html>
+
+document.querySelectorAll('.journey-card').forEach(card=>{
+ const btn=card.querySelector('.journey-toggle');
+ btn.addEventListener('click',()=>{
+  const open=card.classList.toggle('open');
+  btn.setAttribute('aria-expanded',String(open));
+  btn.querySelector('span').textContent=open?'×':'+';
+  btn.lastChild.textContent=open?' Close details':' Discover this moment';
+ });
+});
+</script></body></html>
