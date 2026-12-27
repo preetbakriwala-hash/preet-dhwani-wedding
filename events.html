@@ -39,10 +39,29 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
  .note{font-size:21px;margin-top:40px}
 }
 @media(prefers-reduced-motion:no-preference){.stop{animation:arrive .7s both}.stop:nth-of-type(2){animation-delay:.08s}.stop:nth-of-type(3){animation-delay:.16s}.stop:nth-of-type(4){animation-delay:.24s}.stop:nth-of-type(5){animation-delay:.32s}@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}}
+
+/* Interactive journey enhancements */
+:root{scroll-padding-top:18px}
+.progress-track{position:fixed;top:0;left:0;width:100%;height:3px;background:#ffffff18;z-index:20}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#d7b66c,#f7edcf);box-shadow:0 0 12px #d7b66c;transition:width .12s}
+.stop{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;cursor:pointer}
+.stop:hover,.stop.is-active{transform:translateY(-5px);border-color:#ffe5a1;box-shadow:0 22px 48px #001b27c9,0 0 24px #d7b66c22,inset 0 1px #fff3}
+.stop:focus-within{outline:2px solid var(--gold);outline-offset:5px}
+.details-toggle{display:flex;align-items:center;gap:9px;margin-top:15px;padding:8px 0;border:0;background:transparent;color:var(--gold);font:500 9px 'DM Sans',sans-serif;letter-spacing:.17em;text-transform:uppercase;cursor:pointer}
+.details-toggle .plus{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #d7b66c99;border-radius:50%;font-size:14px;transition:transform .25s}
+.stop.is-open .details-toggle .plus{transform:rotate(45deg)}
+.event-details{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .35s ease,opacity .25s ease}
+.event-details-inner{min-height:0;overflow:hidden}
+.stop:not(.is-open) .event-details{grid-template-rows:0fr;opacity:0}
+.stop:not(.is-open) .event-details-inner{pointer-events:none}
+.journey-hint{text-align:center;color:#e8d9b5;font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin:22px 0 4px;opacity:.8}
+.top-button{position:fixed;right:18px;bottom:20px;z-index:10;width:42px;height:42px;border:1px solid #d7b66c99;border-radius:50%;background:#062e3bee;color:var(--gold);font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;backdrop-filter:blur(10px)}
+.top-button.visible{opacity:1;pointer-events:auto;transform:none}
+@media(prefers-reduced-motion:reduce){.stop,.event-details,.progress-fill,.top-button{transition:none!important}}
 </style>
 </head>
-<body>
-<header class="hero"><a class="back" href="./">← Back to invitation</a><div class="kicker">The celebrations · 2027</div><h1>Our Wedding <em>Journey</em></h1><p>Follow the road to our special moments</p></header>
+<body><div class="progress-track" aria-hidden="true"><div class="progress-fill"></div></div>
+<header class="hero"><a class="back" href="./">← Back to invitation</a><div class="kicker">The celebrations · 2027</div><h1>Our Wedding <em>Journey</em></h1><p>Follow the road to our special moments</p><div class="journey-hint">Tap each moment to discover more ↓</div></header>
 <main class="route-wrap">
 <svg class="road-art" viewBox="0 0 1000 1100" preserveAspectRatio="none" aria-hidden="true">
  <path class="road-shadow" d="M500 25 C500 100 220 110 220 205 S500 300 500 400 S790 500 790 600 S500 700 500 790 S220 880 220 970 S500 1030 500 1080"/>
@@ -52,14 +71,42 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;ba
 </svg>
 <div class="route">
 <div class="day-label">Monday · 15 February 2027</div>
-<article class="stop"><div class="stop-num">01 · First blessing</div><h2>Lord Ganesh Sthapana</h2><div class="time">Time to be announced</div><p class="desc">The ceremonial establishment of Lord Ganesh, seeking auspicious blessings for the wedding celebrations.</p><div class="address"><b>L.P. Savani Sports Complex</b><br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></article>
-<article class="stop"><div class="stop-num">02 · Sacred ceremony</div><h2>Graha Śānt</h2><div class="time">4:00 PM</div><div class="address"><b>L.P. Savani Sports Complex</b><br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></article>
-<article class="stop"><div class="stop-num">03 · Evening gathering</div><h2>Evening Repast</h2><div class="time">7:00 PM</div><div class="address"><b>L.P. Savani Sports Complex</b><br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></article>
+<article class="stop"><div class="stop-num">01 · First blessing</div><h2>Lord Ganesh Sthapana</h2><button class="details-toggle" type="button" aria-expanded="false"><span class="plus">+</span> Explore this moment</button><div class="event-details"><div class="event-details-inner"><div class="time">Time to be announced</div><p class="desc">The ceremonial establishment of Lord Ganesh, seeking auspicious blessings for the wedding celebrations.</p><div class="address"><b>L.P. Savani Sports Complex</b><br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+<article class="stop"><div class="stop-num">02 · Sacred ceremony</div><h2>Graha Śānt</h2><button class="details-toggle" type="button" aria-expanded="false"><span class="plus">+</span> Explore this moment</button><div class="event-details"><div class="event-details-inner"><div class="time">4:00 PM</div><div class="address"><b>L.P. Savani Sports Complex</b><br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+<article class="stop"><div class="stop-num">03 · Evening gathering</div><h2>Evening Repast</h2><button class="details-toggle" type="button" aria-expanded="false"><span class="plus">+</span> Explore this moment</button><div class="event-details"><div class="event-details-inner"><div class="time">7:00 PM</div><div class="address"><b>L.P. Savani Sports Complex</b><br>Adajan, Hazira Road, Bhatha, Surat, Gujarat 394510</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LP+Savani+Sports+Complex+Adajan+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
 <div class="day-label second">Tuesday · 16 February 2027</div>
-<article class="stop"><div class="stop-num">04 · The procession</div><h2>The Groom’s Procession</h2><div class="time">4:30 PM</div><div class="address"><b>30 Bhagyalaxmi Row House</b><br>Behind Croma Store, Surat</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=30+Bhagyalaxmi+Row+House+behind+Croma+Store+Surat" target="_blank" rel="noopener">Open location ↗</a></article>
-<article class="stop"><div class="stop-num">05 · The wedding</div><h2>The Wedding</h2><div class="time">Time to be announced</div><div class="address"><b>CB Farm</b><br>Surat, Gujarat, India</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat" target="_blank" rel="noopener">Open location ↗</a></article>
+<article class="stop"><div class="stop-num">04 · The procession</div><h2>The Groom’s Procession</h2><button class="details-toggle" type="button" aria-expanded="false"><span class="plus">+</span> Explore this moment</button><div class="event-details"><div class="event-details-inner"><div class="time">4:30 PM</div><div class="address"><b>30 Bhagyalaxmi Row House</b><br>Behind Croma Store, Surat</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=30+Bhagyalaxmi+Row+House+behind+Croma+Store+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
+<article class="stop"><div class="stop-num">05 · The wedding</div><h2>The Wedding</h2><button class="details-toggle" type="button" aria-expanded="false"><span class="plus">+</span> Explore this moment</button><div class="event-details"><div class="event-details-inner"><div class="time">Time to be announced</div><div class="address"><b>CB Farm</b><br>Surat, Gujarat, India</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=CB+Farm+Surat" target="_blank" rel="noopener">Open location ↗</a></div></div></article>
 </div>
 <p class="note">Every road leads to a beautiful beginning.<div class="ornament">✧</div></p>
 </main>
 <footer class="footer">With love and blessings<strong>Pranay & Deepa Bakriwala</strong></footer>
+
+<button class="top-button" type="button" aria-label="Back to top">↑</button>
+<script>
+(()=> {
+ const stops=[...document.querySelectorAll('.stop')];
+ const progress=document.querySelector('.progress-fill');
+ const topButton=document.querySelector('.top-button');
+ const update=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?scrollY/max*100:0)+'%';
+  topButton.classList.toggle('visible',scrollY>420);
+ };
+ window.addEventListener('scroll',update,{passive:true});update();
+ stops.forEach(stop=>{
+  const toggle=stop.querySelector('.details-toggle');
+  toggle.addEventListener('click',()=>{
+   const open=stop.classList.toggle('is-open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.lastChild.textContent=open?' Close details':' Explore this moment';
+   stop.classList.add('is-active');
+   stops.filter(s=>s!==stop).forEach(s=>s.classList.remove('is-active'));
+  });
+  stop.addEventListener('pointerenter',()=>stop.classList.add('is-active'));
+  stop.addEventListener('pointerleave',()=>{if(!stop.classList.contains('is-open'))stop.classList.remove('is-active')});
+ });
+ topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
 </body></html>
